@@ -25,21 +25,31 @@ export const brand = {
   supportEmail: "pomoc@profile-on.example",
 } as const;
 
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+/** Porządkuje adres: dopisuje brakujący protokół, a poza localhost wymusza HTTPS. Zwraca null, gdy to nie jest adres. */
+function normalizeBase(raw: string): string | null {
+  const v = raw.trim().replace(/\/+$/, "");
+  if (!v) return null;
+  try {
+    const u = new URL(/^https?:\/\//i.test(v) ? v : `https://${v}`);
+    if (!LOCAL_HOSTS.has(u.hostname)) u.protocol = "https:";
+    return u.origin;
+  } catch {
+    return null;
+  }
+}
+
 export function publicBaseUrl(): string {
-  const explicit = env("PUBLIC_BASE_URL");
-  if (explicit) return explicit.replace(/\/+$/, "");
-  // Hosting (Railway) podaje publiczną domenę usługi — używamy jej, gdy adres nie jest ustawiony ręcznie.
-  const hosted = env("RAILWAY_PUBLIC_DOMAIN");
-  return hosted ? `https://${hosted}` : "http://localhost:3000";
+  const explicit = normalizeBase(env("PUBLIC_BASE_URL"));
+  // Hosting (Railway) podaje publiczną domenę usługi — używamy jej, gdy adres nie jest ustawiony albo wskazuje na localhost.
+  const hosted = normalizeBase(env("RAILWAY_PUBLIC_DOMAIN"));
+  if (explicit && !(hosted && LOCAL_HOSTS.has(new URL(explicit).hostname))) return explicit;
+  return hosted ?? explicit ?? "http://localhost:3000";
 }
 
 export function isLocalBaseUrl(): boolean {
-  try {
-    const h = new URL(publicBaseUrl()).hostname;
-    return h === "localhost" || h === "127.0.0.1" || h === "[::1]";
-  } catch {
-    return false;
-  }
+  return LOCAL_HOSTS.has(new URL(publicBaseUrl()).hostname);
 }
 
 /** Tryb demo działa wyłącznie lokalnie: wymaga flagi ORAZ adresu bazowego na localhost. */
@@ -61,12 +71,7 @@ export function adsWorkspaceFlag(): boolean {
 
 /** Buduje bezwzględny adres. HTTP jest dopuszczalne wyłącznie na localhost. */
 export function absoluteUrl(path: string): string {
-  const base = publicBaseUrl();
-  const u = new URL(path.startsWith("/") ? path : `/${path}`, base + "/");
-  if (u.protocol !== "https:" && !(u.protocol === "http:" && isLocalBaseUrl())) {
-    throw new Error("PUBLIC_BASE_URL musi używać HTTPS poza localhost");
-  }
-  return u.toString();
+  return new URL(path.startsWith("/") ? path : `/${path}`, publicBaseUrl() + "/").toString();
 }
 
 export const ai = {
