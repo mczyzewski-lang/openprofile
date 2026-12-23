@@ -141,3 +141,11 @@
 @keyframes match-wait { 0%, 100% { opacity: .45; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
 @keyframes match-pop { 0% { inset: 10px; opacity: 1; background: var(--pon-off); } 45% { inset: 0; opacity: 1; background: var(--pon-on); } 100% { inset: 0; opacity: 0; background: var(--pon-on); } }
 @keyframes match-face { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+
+/* „Findable on …” */
+@media (prefers-reduced-motion: no-preference) {
+  .findable-name { display: inline-block; animation: findable-name .32s cubic-bezier(.2, .8, .3, 1) both; }
+  .findable-in { animation: findable-in .5s ease both; }
+}
+@keyframes findable-name { from { transform: translateY(.45em); filter: blur(3px); opacity: 0; } to { transform: none; filter: none; } }
+@keyframes findable-in { from { opacity: 0; transform: translateY(.2em); } to { opacity: 1; transform: none; } }

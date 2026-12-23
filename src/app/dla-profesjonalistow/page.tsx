@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Portrait } from "@/components/Portrait";
-import { absoluteUrl, isDemoMode } from "@/config";
+import { Findable } from "@/components/brand/Findable";
+import { absoluteUrl, brand, isDemoMode } from "@/config";
 import { getPublicProfile, type PublicProfile } from "@/domain/profiles/public";
 import { searchExperts } from "@/domain/search/service";
 import type { SearchResult } from "@/domain/search/types";
@@ -117,6 +118,11 @@ export default async function ForProfessionalsPage({ searchParams }: { searchPar
         </section>
 
         {/* ── (a) Udostępnianie linku */}
+        <section aria-labelledby="ai-h" className="container-page pt-16 md:pt-24">
+          <h2 id="ai-h" className="sr-only">Widoczność w asystentach AI</h2>
+          <Findable variant={brand.logoVariant} />
+        </section>
+
         <section aria-labelledby="link-h" className="container-page pt-16 md:pt-28">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
