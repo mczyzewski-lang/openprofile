@@ -91,7 +91,7 @@ export function SearchBox({ category, placeholder, examples = true }: { category
             // Enter wysyła, Shift+Enter dodaje wiersz; nie wysyłamy w trakcie kompozycji IME.
             if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && e.keyCode !== 229) { e.preventDefault(); submit(); }
           }}
-          className="block w-full resize-none rounded-t-xl bg-transparent px-5 pb-2 pt-5 text-[17px] leading-relaxed placeholder:text-faint focus:outline-none md:px-6 md:text-[18px]"
+          className="block min-h-[116px] w-full resize-none rounded-t-xl bg-transparent px-5 pb-2 pt-5 md:min-h-[84px] text-[17px] leading-relaxed placeholder:text-faint focus:outline-none md:px-6 md:text-[18px]"
         />
         <div className="flex flex-col gap-3 border-t border-line/70 p-3 md:flex-row md:items-center md:justify-between md:pl-4">
           {voice ? (
