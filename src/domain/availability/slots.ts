@@ -82,18 +82,17 @@ export function computeSlots(
 export async function loadAvailability(expertIds: string[], from: Date, to: Date, db: Db = pool()): Promise<Map<string, AvailabilityData>> {
   const out = new Map<string, AvailabilityData>();
   if (!expertIds.length) return out;
-  const [experts, rules, exceptions, bookings, busy] = await Promise.all([
-    q<{ id: string; timezone: string; buffer_before_min: number; buffer_after_min: number; min_notice_hours: number; horizon_days: number; offers_online: boolean; offers_in_person: boolean }>(
-      `SELECT id, timezone, buffer_before_min, buffer_after_min, min_notice_hours, horizon_days, offers_online, offers_in_person FROM experts WHERE id = ANY($1)`, [expertIds], db),
-    q<{ expert_id: string; weekday: number; start_min: number; end_min: number; mode: ModeSetting }>(
-      `SELECT expert_id, weekday, start_min, end_min, mode FROM availability_rules WHERE expert_id = ANY($1) ORDER BY weekday, start_min`, [expertIds], db),
-    q<{ expert_id: string; day: string; closed: boolean; start_min: number | null; end_min: number | null; mode: ModeSetting }>(
-      `SELECT expert_id, day, closed, start_min, end_min, mode FROM availability_exceptions WHERE expert_id = ANY($1) AND day BETWEEN ($2::timestamptz - interval '2 days')::date AND ($3::timestamptz + interval '2 days')::date`, [expertIds, from, to], db),
-    q<{ expert_id: string; block_start: Date; block_end: Date }>(
-      `SELECT expert_id, block_start, block_end FROM bookings WHERE expert_id = ANY($1) AND status IN ('confirmed','completed') AND block_end > $2 AND block_start < $3`, [expertIds, from, to], db),
-    q<{ expert_id: string; starts_at: Date; ends_at: Date }>(
-      `SELECT expert_id, starts_at, ends_at FROM busy_intervals WHERE expert_id = ANY($1) AND ends_at > $2 AND starts_at < $3`, [expertIds, from, to], db),
-  ]);
+  // Zapytania po kolei: `db` bywa klientem transakcji, a jedno połączenie nie obsługuje zapytań równoległych.
+  const experts = await q<{ id: string; timezone: string; buffer_before_min: number; buffer_after_min: number; min_notice_hours: number; horizon_days: number; offers_online: boolean; offers_in_person: boolean }>(
+      `SELECT id, timezone, buffer_before_min, buffer_after_min, min_notice_hours, horizon_days, offers_online, offers_in_person FROM experts WHERE id = ANY($1)`, [expertIds], db);
+  const rules = await q<{ expert_id: string; weekday: number; start_min: number; end_min: number; mode: ModeSetting }>(
+      `SELECT expert_id, weekday, start_min, end_min, mode FROM availability_rules WHERE expert_id = ANY($1) ORDER BY weekday, start_min`, [expertIds], db);
+  const exceptions = await q<{ expert_id: string; day: string; closed: boolean; start_min: number | null; end_min: number | null; mode: ModeSetting }>(
+      `SELECT expert_id, day, closed, start_min, end_min, mode FROM availability_exceptions WHERE expert_id = ANY($1) AND day BETWEEN ($2::timestamptz - interval '2 days')::date AND ($3::timestamptz + interval '2 days')::date`, [expertIds, from, to], db);
+  const bookings = await q<{ expert_id: string; block_start: Date; block_end: Date }>(
+      `SELECT expert_id, block_start, block_end FROM bookings WHERE expert_id = ANY($1) AND status IN ('confirmed','completed') AND block_end > $2 AND block_start < $3`, [expertIds, from, to], db);
+  const busy = await q<{ expert_id: string; starts_at: Date; ends_at: Date }>(
+      `SELECT expert_id, starts_at, ends_at FROM busy_intervals WHERE expert_id = ANY($1) AND ends_at > $2 AND starts_at < $3`, [expertIds, from, to], db);
   for (const e of experts) {
     out.set(e.id, {
       timezone: e.timezone, bufferBeforeMin: e.buffer_before_min, bufferAfterMin: e.buffer_after_min,

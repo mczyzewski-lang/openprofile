@@ -25,7 +25,7 @@ export class OwnerError extends Error {
 export const RESERVED_SLUGS = new Set([
   "api", "szukaj", "specjalisci", "panel", "ads", "dolacz", "dla-profesjonalistow", "logowanie", "rejestracja", "rezerwacja", "rezerwuj", "demo", "mcp",
   "pomoc", "prywatnosc", "warunki", "zasady-rankingu", "admin", "kontakt", "o-nas", "cennik", "pro", "blog", "sitemap", "robots", "favicon", "icon",
-  "static", "public", "assets", "_next", "well-known", "login", "signup", "search", "help", "profile", "profil", "ustawienia", "konto", "open-profile", "openprofile",
+  "static", "public", "assets", "_next", "next", "well-known", "login", "signup", "search", "help", "profile", "profil", "ustawienia", "konto", "open-profile", "openprofile",
 ]);
 
 export function slugify(input: string): string {

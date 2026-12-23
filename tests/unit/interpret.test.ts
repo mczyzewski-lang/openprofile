@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { interpretQuery, mergeDetail, toContract } from "../../src/domain/search/interpret";
 import type { Criterion } from "../../src/domain/search/types";
 
-export const MAIN_QUERY =
+const MAIN_QUERY =
   "Jestem w konflikcie ze wspólnikiem spółki z o.o. Potrzebuję prawnika, który będzie mnie reprezentował w sądzie. " +
   "Najlepiej, żeby na stałe współpracował z doradcą podatkowym i prowadził spory powyżej miliona złotych. " +
   "Poznań albo online, najlepiej jeszcze w tym tygodniu.";
@@ -124,7 +124,10 @@ describe("interpretQuery: godziny", () => {
 
   // BŁĄD APLIKACJI (src/domain/search/interpret.ts, parseHours → wzorzec „przed praca”):
   // „lęk przed pracą … najlepiej wieczorem” daje godziny 6:00–12:00 (must) zamiast 17:00–22:00 (prefer).
-  it.todo("„lęk przed pracą” nie jest porą dnia — „najlepiej wieczorem” powinno dać preferencję 17:00–22:00");
+  it("„lęk przed pracą” nie jest porą dnia — „najlepiej wieczorem” daje preferencję 17:00–22:00", () => {
+    const h = interpretQuery("Mam ataki paniki i lęk przed pracą, szukam psychologa online, najlepiej wieczorem, do 250 zł").criteria.find((c) => c.type === "hours");
+    expect(h).toMatchObject({ fromMin: 1020, toMin: 1320, strength: "prefer" });
+  });
 });
 
 describe("mergeDetail", () => {

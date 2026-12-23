@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { config as dotenv } from "dotenv";
 import { defineConfig } from "vitest/config";
 
@@ -11,6 +12,8 @@ if (testDb) {
 }
 
 export default defineConfig({
+  // Alias „@/” jak w tsconfig.json — potrzebny testom modułów serwera Next (np. src/server/auth.ts).
+  resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   test: {
     environment: "node",
     include: ["tests/unit/**/*.test.ts", "tests/integration/**/*.test.ts"],

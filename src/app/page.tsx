@@ -44,7 +44,7 @@ export default async function HomePage() {
           <section aria-labelledby="soon-h" className="container-page pt-16 md:pt-20">
             <h2 id="soon-h" className="text-[24px] font-bold md:text-[28px]">{h.soonTitle}</h2>
             <p className="mt-2 text-muted">{h.soonSub}</p>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {soon.map((e) => (
                 <li key={e.expertId}>
                   <Link href={`/${e.slug}`} className="card flex h-full flex-col p-5 transition-colors hover:border-accent">

@@ -128,7 +128,7 @@ function parseHours(ctx: Ctx): { fromMin: number; toMin: number; span: Span } | 
     if (a >= 0 && b <= 24 * 60 && a < b && a >= 5 * 60) return { fromMin: a, toMin: b, span: { start: m.index, end: m.index + m[0].length } };
   }
   const parts: [RegExp, number, number][] = [
-    [/\b(rano|z rana|rankiem|przed praca|porann\w*)\b/, 6 * 60, 12 * 60],
+    [/\b(rano|z rana|rankiem|(?<!(?:lek|leki|strach|stres|obawy|obawa|niechec|panika) )przed praca|porann\w*)\b/, 6 * 60, 12 * 60],
     [/\b(po poludniu|popoludni\w*)\b/, 12 * 60, 17 * 60],
     [/\b(wieczor\w*|po pracy)\b/, 17 * 60, 22 * 60],
   ];

@@ -78,8 +78,8 @@ Szczegóły, przykłady i konfiguracja klienta: [`docs/mcp.md`](docs/mcp.md).
 
 ```bash
 npm run lint && npm run typecheck
-npm test                      # testy jednostkowe i integracyjne (baza TEST_DATABASE_URL)
-npm run test:e2e              # Playwright, 1440×900 i 390×844
+npm test                      # 177 testów jednostkowych i integracyjnych (baza TEST_DATABASE_URL)
+npm run test:e2e              # Playwright, 1440×900 i 390×844 (32 scenariusze)
 npm run build
 npm run benchmark -- --experts 10000   # test skali na osobnej bazie BENCH_DATABASE_URL
 npm run cost -- --searches 50000       # kalkulator kosztów opcjonalnego AI
