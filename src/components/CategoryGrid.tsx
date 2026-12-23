@@ -14,7 +14,7 @@ export function CategoryGrid() {
       <ul className="grid grid-cols-2 gap-x-3 gap-y-1 md:grid-cols-4 md:gap-x-6">
         {list.map((c) => (
           <li key={c.key}>
-            <Link href={`/specjalisci/${c.slug}`} className="group flex min-h-14 items-center gap-3 rounded-md border-b border-line py-3 pr-2 text-[15px] font-semibold leading-snug hover:border-accent md:text-[16px]">
+            <Link href={`/specjalisci/${c.slug}`} className="group flex min-h-14 items-center gap-3 border-b border-line py-3 pr-2 text-[15px] font-semibold leading-snug hover:border-accent md:text-[16px]">
               <span className="text-accent"><CategoryIcon name={c.icon} /></span>
               <span className="group-hover:text-accent">{c.name}</span>
             </Link>

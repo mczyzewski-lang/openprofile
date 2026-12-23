@@ -305,6 +305,11 @@ function evaluate(
     states[c.id] = state;
 
     if (c.strength === "must" && state !== "yes") return null;
+    // „Poznań albo online”: obie formy spełniają warunek, ale osoba dostępna także w podanym mieście daje wybór — liczymy to jak preferencję.
+    if (c.type === "location" && state === "yes" && c.anyOf.length > 1 && c.anyOf.some((o) => o.mode === "in_person" && o.city)) {
+      prefN++;
+      if (locationState(e, { ...c, anyOf: c.anyOf.filter((o) => o.mode === "in_person") }) === "yes") prefYes++;
+    }
     if (c.strength === "prefer") {
       prefN++;
       if (state === "yes") prefYes++;

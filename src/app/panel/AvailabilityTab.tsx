@@ -13,7 +13,7 @@ let seq = 0;
 const fromRules = (rules: OwnExpert["rules"]): Range[][] =>
   DAYS.map((_, i) => rules.filter((r) => r.weekday === i + 1).map((r) => ({ key: ++seq, start: minToTime(r.startMin), end: minToTime(r.endMin), mode: r.mode })));
 
-const timeCls = "field !min-h-11 !w-[118px] !px-3 tabular-nums";
+const timeCls = "field !min-h-11 !w-[132px] !px-3 tabular-nums";
 
 function WeeklyHours() {
   const { expert, call } = usePanel();
@@ -178,7 +178,7 @@ function Exceptions() {
       ) : (
         <ul className="divide-y divide-line">
           {expert.exceptions.map((x) => {
-            const label = capitalize(DateTime.fromISO(String(x.day).slice(0, 10)).setLocale("pl").toFormat("cccc, d LLLL yyyy"));
+            const label = capitalize(DateTime.fromISO(String(x.day).slice(0, 10)).setLocale("pl").toFormat("cccc, d MMMM yyyy"));
             return (
               <li key={x.id} className="flex items-center justify-between gap-3 py-3 first:pt-0">
                 <div className="min-w-0">
@@ -235,7 +235,7 @@ function GoogleCalendar() {
       <>
         <p className="text-[15.5px]"><span className="font-bold text-accent">Połączono.</span>{" "}
           {c.lastSyncedAt
-            ? `Ostatnia synchronizacja: ${DateTime.fromISO(c.lastSyncedAt, { zone: expert.timezone }).setLocale("pl").toFormat("d LLLL yyyy, HH:mm")}.`
+            ? `Ostatnia synchronizacja: ${DateTime.fromISO(c.lastSyncedAt, { zone: expert.timezone }).setLocale("pl").toFormat("d MMMM yyyy, HH:mm")}.`
             : "Zajętość nie została jeszcze pobrana."}
         </p>
         <p className="mt-1.5 text-[14.5px] text-muted">Pobieramy wyłącznie informację, kiedy jesteś zajęty — bez tytułów, uczestników i treści wydarzeń.</p>
@@ -264,12 +264,10 @@ function GoogleCalendar() {
 }
 
 export function AvailabilityTab() {
-  const { expert } = usePanel();
   return (
     <>
-      {/* Klucz resetuje roboczą kopię siatki po zapisie lub zmianie danych z serwera. */}
-      <WeeklyHours key={JSON.stringify(expert.rules)} />
-      <Buffers key={`${expert.bufferBeforeMin}-${expert.bufferAfterMin}-${expert.minNoticeHours}`} />
+      <WeeklyHours />
+      <Buffers />
       <Exceptions />
       <GoogleCalendar />
     </>

@@ -18,7 +18,7 @@ function speechCtor(): (new () => SpeechRec) | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
-export function SearchBox() {
+export function SearchBox({ category, placeholder, examples = true }: { category?: string; placeholder?: string; examples?: boolean } = {}) {
   const h = m.home;
   const router = useRouter();
   const [text, setText] = useState("");
@@ -43,7 +43,7 @@ export function SearchBox() {
       ta.current?.focus();
       return;
     }
-    searchStore.set({ query: text.trim().slice(0, 2000), explicit: {}, pending: true, criteria: null, output: null, sort: "match" });
+    searchStore.set({ query: text.trim().slice(0, 2000), explicit: category ? { category } : {}, pending: true, criteria: null, output: null, sort: "match" });
     router.push("/szukaj");
   }
 
@@ -84,7 +84,7 @@ export function SearchBox() {
       >
         <label htmlFor={id} className="sr-only">{h.label}</label>
         <textarea
-          id={id} ref={ta} value={text} rows={2} maxLength={2000} placeholder={h.placeholder}
+          id={id} ref={ta} value={text} rows={2} maxLength={2000} placeholder={placeholder ?? h.placeholder}
           aria-invalid={error} aria-describedby={`${id}-hint ${error ? `${id}-err` : ""}`}
           onChange={(e) => { setText(e.target.value); if (error) setError(false); }}
           onKeyDown={(e) => {
@@ -109,7 +109,7 @@ export function SearchBox() {
       </p>
       <p role="status" className={`mt-3 text-[14.5px] font-semibold ${listening ? "text-accent-strong" : "text-warn"} ${listening || voiceNote ? "" : "hidden"}`}>{listening ? h.voiceListening : voiceNote}</p>
       <p id={`${id}-hint`} className="mt-3 text-[13.5px] text-muted">{h.privacy}</p>
-      <div className="mt-5 flex flex-wrap items-center gap-x-1 gap-y-1 text-[14.5px]">
+      {examples && <div className="mt-5 flex flex-wrap items-center gap-x-1 gap-y-1 text-[14.5px]">
         <span className="mr-1 text-muted">{h.examplesLabel}</span>
         {h.examples.map((ex) => (
           <button key={ex.label} type="button" onClick={() => { setText(ex.text); setError(false); ta.current?.focus(); }}
@@ -117,7 +117,7 @@ export function SearchBox() {
             {ex.label}
           </button>
         ))}
-      </div>
+      </div>}
     </div>
   );
 }

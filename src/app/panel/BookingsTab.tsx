@@ -75,7 +75,7 @@ export function BookingsTab() {
             <p className="mt-1 text-[15px] text-muted">{b.serviceName} · {minutes} min · {MODE_LABEL[b.mode] ?? b.mode}</p>
             <p className="mt-2.5 text-[15px]">
               <span className="font-semibold">{b.clientName}</span>{" "}
-              <a href={`mailto:${b.clientEmail}`} className="link break-all font-medium">{b.clientEmail}</a>
+              <a href={`mailto:${b.clientEmail}`} className="link inline-block max-w-full font-medium [overflow-wrap:anywhere]">{b.clientEmail}</a>
             </p>
             {b.clientNote && <p className="mt-2 max-w-[60ch] rounded-[14px] bg-bg px-3.5 py-2.5 text-[14.5px] text-muted"><span className="font-semibold text-ink">Notatka klienta: </span>{b.clientNote}</p>}
           </div>

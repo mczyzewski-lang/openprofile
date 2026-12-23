@@ -10,7 +10,7 @@ export function formatPrice(minor: number | null | undefined, currency = "PLN"):
 
 /** „czw. 24 gru, 10:30” w podanej strefie. */
 export function formatSlot(iso: string, timezone: string): string {
-  return DateTime.fromISO(iso, { zone: timezone }).setLocale("pl").toFormat("ccc d LLL, HH:mm");
+  return DateTime.fromISO(iso, { zone: timezone }).setLocale("pl").toFormat("ccc d MMM, HH:mm");
 }
 
 export function formatSlotRelative(iso: string, timezone: string, nowIso: string): string {
@@ -20,15 +20,15 @@ export function formatSlotRelative(iso: string, timezone: string, nowIso: string
   const time = d.toFormat("HH:mm");
   if (diff === 0) return `dziś, ${time}`;
   if (diff === 1) return `jutro, ${time}`;
-  return `${d.toFormat("ccc d LLL")}, ${time}`;
+  return `${d.toFormat("ccc d MMM")}, ${time}`;
 }
 
 export function formatDay(iso: string, timezone: string): string {
-  return DateTime.fromISO(iso, { zone: timezone }).setLocale("pl").toFormat("cccc, d LLLL");
+  return DateTime.fromISO(iso, { zone: timezone }).setLocale("pl").toFormat("cccc, d MMMM");
 }
 
 export function formatLong(iso: string, timezone: string): string {
-  return DateTime.fromISO(iso, { zone: timezone }).setLocale("pl").toFormat("cccc, d LLLL yyyy, HH:mm");
+  return DateTime.fromISO(iso, { zone: timezone }).setLocale("pl").toFormat("cccc, d MMMM yyyy, HH:mm");
 }
 
 export function modeLabel(online: boolean, inPerson: boolean, city: string): string {

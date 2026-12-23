@@ -78,8 +78,8 @@ export default async function ForProfessionalsPage({ searchParams }: { searchPar
       <main id="tresc">
         {/* ── Hero */}
         <section className="container-page pb-6 pt-10 md:pt-16">
-          <div className={`grid items-center gap-10 ${example ? "lg:grid-cols-[1.08fr_0.92fr] lg:gap-16" : ""}`}>
-            <div className={example ? "" : "mx-auto max-w-[760px]"}>
+          <div className={`grid grid-cols-1 items-center gap-10 ${example ? "lg:grid-cols-[1.08fr_0.92fr] lg:gap-16" : ""}`}>
+            <div className={example ? "min-w-0" : "mx-auto max-w-[760px]"}>
               <p className="eyebrow">Dla profesjonalistów</p>
               <h1 className="mt-3 text-[34px] font-extrabold md:text-[54px]">{H1}</h1>
               <p className="mt-5 max-w-[560px] text-[17px] text-muted md:text-[19px]">{LEAD}</p>
@@ -97,7 +97,7 @@ export default async function ForProfessionalsPage({ searchParams }: { searchPar
               </ul>
             </div>
             {example && (
-              <div className="lg:justify-self-end">
+              <div className="min-w-0 lg:justify-self-end">
                 <ProfilePreview
                   portrait={<Portrait name={example.name} portrait={example.portrait} photoUrl={example.photoUrl} size={68} />}
                   name={example.name}
@@ -118,14 +118,14 @@ export default async function ForProfessionalsPage({ searchParams }: { searchPar
 
         {/* ── (a) Udostępnianie linku */}
         <section aria-labelledby="link-h" className="container-page pt-16 md:pt-28">
-          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
               <p className="text-sm font-bold text-accent">01</p>
               <h2 id="link-h" className="mt-1 text-[26px] font-bold md:text-[34px]">Wyślij link swoim klientom</h2>
               <p className="mt-4 text-muted">Profil ma jeden stały adres. Wklej go do stopki maila, wizytówki albo wiadomości — klient widzi, czym się zajmujesz, ile to kosztuje i kiedy masz wolny termin. Bez umawiania się przez pięć kolejnych maili.</p>
               <p className="mt-5 break-all rounded-[14px] bg-soft px-4 py-3 text-[15px] font-semibold text-accent-strong">{exampleAddress}</p>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <figure className="card p-5">
                 <figcaption className="text-[12px] font-bold uppercase tracking-[0.08em] text-faint">Stopka maila</figcaption>
                 <div className="mt-4 border-t border-line pt-4 text-[14.5px] leading-relaxed">
@@ -150,7 +150,7 @@ export default async function ForProfessionalsPage({ searchParams }: { searchPar
 
         {/* ── (b) Wyszukiwanie po opisie sytuacji */}
         <section aria-labelledby="find-h" className="container-page pt-16 md:pt-28">
-          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
               <p className="text-sm font-bold text-accent">02</p>
               <h2 id="find-h" className="mt-1 text-[26px] font-bold md:text-[34px]">Daj się znaleźć po tym, w czym pomagasz</h2>
@@ -193,7 +193,7 @@ export default async function ForProfessionalsPage({ searchParams }: { searchPar
 
         {/* ── (c) Zasady widoczności */}
         <section aria-labelledby="rules-h" className="container-page pt-16 md:pt-28">
-          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
               <p className="text-sm font-bold text-accent">03</p>
               <h2 id="rules-h" className="mt-1 text-[26px] font-bold md:text-[34px]">Zasady widoczności</h2>

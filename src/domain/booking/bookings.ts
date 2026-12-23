@@ -122,7 +122,7 @@ export function placeLabel(mode: Mode, city: string): string {
 }
 
 export function formatWhen(d: Date, timezone: string): string {
-  return DateTime.fromJSDate(d, { zone: timezone }).setLocale("pl").toFormat("cccc, d LLLL yyyy 'o' HH:mm");
+  return DateTime.fromJSDate(d, { zone: timezone }).setLocale("pl").toFormat("cccc, d MMMM yyyy 'o' HH:mm");
 }
 
 async function sendBookingMails(b: BookingRow, expert: ExpertLite, token: string | null, kind: "confirmed" | "cancelled" | "rescheduled"): Promise<void> {
