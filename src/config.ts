@@ -26,7 +26,11 @@ export const brand = {
 } as const;
 
 export function publicBaseUrl(): string {
-  return env("PUBLIC_BASE_URL", "http://localhost:3000").replace(/\/+$/, "");
+  const explicit = env("PUBLIC_BASE_URL");
+  if (explicit) return explicit.replace(/\/+$/, "");
+  // Hosting (Railway) podaje publiczną domenę usługi — używamy jej, gdy adres nie jest ustawiony ręcznie.
+  const hosted = env("RAILWAY_PUBLIC_DOMAIN");
+  return hosted ? `https://${hosted}` : "http://localhost:3000";
 }
 
 export function isLocalBaseUrl(): boolean {
@@ -41,6 +45,14 @@ export function isLocalBaseUrl(): boolean {
 /** Tryb demo działa wyłącznie lokalnie: wymaga flagi ORAZ adresu bazowego na localhost. */
 export function isDemoMode(): boolean {
   return bool("DEMO_MODE", false) && isLocalBaseUrl();
+}
+
+/**
+ * Dane pokazowe: fikcyjni specjaliści bez kont do logowania, z wyraźnym oznaczeniem w serwisie.
+ * Lokalnie wynika z trybu demo; na hostingu domyślnie włączone, wyłącza je SHOWCASE_DATA=false.
+ */
+export function isShowcase(): boolean {
+  return isDemoMode() || (!isLocalBaseUrl() && bool("SHOWCASE_DATA", true));
 }
 
 export function adsWorkspaceFlag(): boolean {

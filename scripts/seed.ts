@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import "./env";
 import { DateTime } from "luxon";
-import { isDemoMode } from "../src/config";
+import { isDemoMode, isShowcase } from "../src/config";
 import { now as clockNow } from "../src/lib/clock";
 import { closePool, pool, type Db } from "../src/lib/db";
 import { sha256 } from "../src/lib/ids";
@@ -118,8 +118,8 @@ export async function seed(opts: { log?: (s: string) => void; now?: Date } = {})
   const db = pool();
   await syncTaxonomy(db);
   await seedAds(db);
-  if (!isDemoMode()) {
-    log("Tryb demo wyłączony (DEMO_MODE=true + PUBLIC_BASE_URL na localhost) — pomijam fikcyjnych ekspertów i konta testowe.");
+  if (!isShowcase()) {
+    log("Dane pokazowe wyłączone — pomijam fikcyjnych ekspertów i konta testowe.");
     return { experts: 0, published: 0 };
   }
   // Idempotencja: dane demonstracyjne usuwamy i odtwarzamy z tymi samymi publicznymi identyfikatorami.
@@ -127,7 +127,10 @@ export async function seed(opts: { log?: (s: string) => void; now?: Date } = {})
   await db.query(`DELETE FROM experts WHERE is_demo`);
   const users = new Map<string, string>();
   const hash = await hashPassword(DEMO_PASSWORD);
-  for (const u of DEMO_USERS) {
+  // Konta testowe ze znanym hasłem powstają wyłącznie lokalnie; na hostingu profile pokazowe nie mają właścicieli.
+  const demoUsers = isDemoMode() ? DEMO_USERS : [];
+  if (!isDemoMode()) await db.query(`DELETE FROM users WHERE is_demo`);
+  for (const u of demoUsers) {
     const r = await db.query<{ id: string }>(
       `INSERT INTO users (email, password_hash, role, name, email_verified_at, is_demo) VALUES ($1,$2,$3,$4,$5,true)
        ON CONFLICT (email) DO UPDATE SET password_hash = EXCLUDED.password_hash, role = EXCLUDED.role, name = EXCLUDED.name, email_verified_at = EXCLUDED.email_verified_at RETURNING id`,
@@ -147,7 +150,7 @@ export async function seed(opts: { log?: (s: string) => void; now?: Date } = {})
       await db.query(`UPDATE expert_private SET contact_email = 'anna@demo.profile-on.test' WHERE expert_id = $1`, [id]);
     }
   }
-  log(`Seed: ${all.length} fikcyjnych ekspertów (${published} opublikowanych), ${DEMO_USERS.length} konta demo.`);
+  log(`Seed: ${all.length} fikcyjnych ekspertów (${published} opublikowanych), ${demoUsers.length} konta demo.`);
   return { experts: all.length, published };
 }
 

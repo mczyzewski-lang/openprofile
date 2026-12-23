@@ -1,14 +1,22 @@
 import type { NextAuthOptions } from "next-auth";
 import { getServerSession } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
-import { adsWorkspaceFlag, isDemoMode } from "@/config";
+import { randomBytes } from "node:crypto";
+import { adsWorkspaceFlag, isDemoMode, publicBaseUrl } from "@/config";
 import { q1 } from "@/lib/db";
 import { verifyPassword } from "@/lib/password";
 import { rateLimit } from "./rate-limit";
 
+// Hosting bez ręcznej konfiguracji: adres bierzemy z adresu publicznego, a brakujący sekret sesji losujemy przy starcie
+// (sesje wygasają wtedy po restarcie — ustaw NEXTAUTH_SECRET, aby były trwałe).
+process.env.NEXTAUTH_URL ||= publicBaseUrl();
+type G = typeof globalThis & { __ponSecret?: string };
+const sessionSecret = (): string => process.env.NEXTAUTH_SECRET || ((globalThis as G).__ponSecret ??= randomBytes(32).toString("base64"));
+
 export type SessionUser = { id: string; email: string; name: string; role: "owner" | "admin" };
 
 export const authOptions: NextAuthOptions = {
+  secret: sessionSecret(),
   session: { strategy: "jwt", maxAge: 60 * 60 * 24 * 14 },
   pages: { signIn: "/logowanie" },
   providers: [

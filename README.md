@@ -107,3 +107,17 @@ Ceny modeli w `src/config.ts` (`modelPricing`) to wartości robocze — przed u�
 - Dyktowanie korzysta z rozpoznawania mowy przeglądarki (Chrome, Edge, Safari); tam, gdzie go brak, przycisk się nie pojawia.
 - Limity żądań są w pamięci procesu — przy wielu instancjach potrzebny wspólny magazyn.
 - Serwis nie został nigdzie opublikowany; domena, kampanie i konta reklamowe nie są skonfigurowane.
+
+## Wdrożenie na hostingu (np. Railway)
+
+1. Dodaj do projektu bazę **PostgreSQL** i podłącz ją do usługi aplikacji jako zmienną `DATABASE_URL`. To jedyny wymagany krok.
+2. `npm run build`, potem `npm start`. Start sam wykonuje migracje, wgrywa dane startowe i uruchamia serwer na porcie z `PORT`.
+3. Stan instalacji pokazuje `/api/health` (bez sekretów): powie, czy brakuje bazy, tabel albo danych.
+
+Zachowanie poza localhost:
+
+- Adres publiczny bierze się z `PUBLIC_BASE_URL`, a gdy go nie ma — z `RAILWAY_PUBLIC_DOMAIN`.
+- **Dane pokazowe** (fikcyjni specjaliści, baner „Wersja demonstracyjna”, blokada indeksowania) są domyślnie włączone; przed prawdziwym startem ustaw `SHOWCASE_DATA=false`.
+- Konta testowe, lokalna skrzynka i symulacja weryfikacji nie istnieją poza localhost. Poczta nie jest wysyłana (`MAIL_ADAPTER=local`), więc nowy specjalista nie potwierdzi adresu e-mail, dopóki nie podłączysz prawdziwej poczty.
+- Bez `NEXTAUTH_SECRET` sekret sesji jest losowany przy starcie (wylogowanie po każdym restarcie) — ustaw go na stałe.
+- pgvector jest opcjonalny: bez niego wyszukiwanie działa na filtrach i indeksie tekstowym.

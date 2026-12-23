@@ -61,3 +61,10 @@ export async function closePool(): Promise<void> {
 }
 
 export const toVector = (v: number[]): string => `[${v.map((x) => +x.toFixed(6)).join(",")}]`;
+
+let vectorReady: Promise<boolean> | null = null;
+/** Czy baza ma rozszerzenie pgvector. Bez niego wyszukiwanie działa na filtrach i indeksie tekstowym. */
+export function hasVector(db: Db = pool()): Promise<boolean> {
+  vectorReady ??= db.query(`SELECT 1 FROM pg_extension WHERE extname = 'vector'`).then((r) => (r.rowCount ?? 0) > 0).catch(() => { vectorReady = null; return false; });
+  return vectorReady;
+}

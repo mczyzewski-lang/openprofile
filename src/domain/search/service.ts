@@ -3,7 +3,7 @@ import { DateTime } from "luxon";
 import { z } from "zod";
 import { absoluteUrl, ai, brand, search as cfg } from "../../config";
 import { now as clockNow } from "../../lib/clock";
-import { type Db, pool, q, toVector } from "../../lib/db";
+import { type Db, pool, q, toVector, hasVector } from "../../lib/db";
 import { chatJson, embedExternal } from "../adapters/ai";
 import { computeSlots, loadAvailability, type Mode, type ModeSetting, type Slot } from "../availability/slots";
 import { track } from "../events";
@@ -179,7 +179,7 @@ async function fetchCandidates(criteria: Criterion[], queryText: string, channel
     : Promise.resolve([]);
   const semCol = extVec ? "embedding_ext" : "embedding_local";
   const semVec = extVec ?? vec;
-  const semQ = !isZeroVector(semVec)
+  const semQ = !isZeroVector(semVec) && (await hasVector())
     ? q<{ expert_id: string; dist: number }>(
         `SELECT d.expert_id, (d.${semCol} <=> $${base + 1}::vector) AS dist ${FROM} WHERE ${w.sql} AND d.${semCol} IS NOT NULL
          ORDER BY d.${semCol} <=> $${base + 1}::vector, d.expert_id LIMIT $${base + 2}`,

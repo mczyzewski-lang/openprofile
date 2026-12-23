@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { isDemoMode } from "@/config";
+import { isShowcase } from "@/config";
 import { CATEGORIES } from "@/domain/search/lexicon";
 import { m } from "@/i18n";
 import { Logo } from "./Logo";
@@ -40,7 +40,7 @@ export function Footer() {
       <div className="border-t border-line">
         <div className="container-page flex flex-col gap-1 py-5 text-[13px] text-faint md:flex-row md:justify-between">
           <span>© {new Date().getFullYear()} Profile-ON. {f.legalNote}</span>
-          {isDemoMode() && <span>{f.demoNote}</span>}
+          {isShowcase() && <span>{f.demoNote}</span>}
         </div>
       </div>
     </footer>

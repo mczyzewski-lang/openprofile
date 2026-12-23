@@ -1,5 +1,5 @@
 import { ai } from "../../config";
-import { type Db, pool, q, q1, toVector } from "../../lib/db";
+import { type Db, pool, q, q1, toVector, hasVector } from "../../lib/db";
 import { sha256 } from "../../lib/ids";
 import { embedExternal } from "../adapters/ai";
 import { LOCAL_MODEL, localEmbed } from "./embedding";
@@ -87,8 +87,10 @@ export async function indexExpert(expertId: string, db: Db = pool()): Promise<vo
   if (contentChanged) {
     const lex = [...stems(summary), ...stems(`${e.first_name} ${e.last_name} ${e.city}`)].join(" ");
     const local = localEmbed(summary, tagsYes, e.profession_key ? [e.profession_key] : []);
-    await db.query(`UPDATE search_documents SET summary = $2, lexemes = to_tsvector('simple', $3), embedding_local = $4::vector WHERE expert_id = $1`, [expertId, summary, lex, toVector(local)]);
-    if (ai.enabled()) {
+    const vector = await hasVector();
+    await db.query(`UPDATE search_documents SET summary = $2, lexemes = to_tsvector('simple', $3) WHERE expert_id = $1`, [expertId, summary, lex]);
+    if (vector) await db.query(`UPDATE search_documents SET embedding_local = $2::vector WHERE expert_id = $1`, [expertId, toVector(local)]);
+    if (!vector) { /* bez pgvector: tylko indeks tekstowy */ } else if (ai.enabled()) {
       const ext = await embedExternal(summary, "embedding_profile");
       if (ext) await db.query(`UPDATE search_documents SET embedding_ext = $2::vector, embedding_model = $3 WHERE expert_id = $1`, [expertId, toVector(ext), ai.embeddingModel()]);
     } else if (prev?.embedding_model && prev.embedding_model !== LOCAL_MODEL) {
