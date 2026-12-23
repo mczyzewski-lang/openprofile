@@ -1,0 +1,19 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: openprofile
+      POSTGRES_PASSWORD: openprofile
+      POSTGRES_DB: openprofile
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - openprofile-db:/var/lib/postgresql/data
+      - ./docker/initdb.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openprofile"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  openprofile-db:
