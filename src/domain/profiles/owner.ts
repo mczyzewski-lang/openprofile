@@ -283,8 +283,8 @@ export async function proposeFromInterview(actor: Actor, expertId: string, answe
     }
   });
   return {
-    helps: sentences(cut(answers.clients)).slice(0, 5).map((s) => s.replace(/[.]$/, "")),
-    notDoing: sentences(cut(answers.notDoing)).slice(0, 4).map((s) => s.replace(/[.]$/, "")),
+    helps: sentences(cut(answers.clients)).slice(0, 5).map((s) => (/\b(o\.o|itd|itp|np|in|m\.in)\.$/.test(s) ? s : s.replace(/[.]$/, ""))),
+    notDoing: sentences(cut(answers.notDoing)).slice(0, 4).map((s) => (/\b(o\.o|itd|itp|np|in|m\.in)\.$/.test(s) ? s : s.replace(/[.]$/, ""))),
     about: sentences(cut(answers.endToEnd)).slice(0, 3).join(" "),
     proposed: proposals.length,
   };

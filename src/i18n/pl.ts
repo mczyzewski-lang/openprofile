@@ -3,7 +3,7 @@
  * o tym samym kształcie i wybór w src/i18n/index.ts.
  */
 export const pl = {
-  nav: { find: "Znajdź eksperta", pros: "Dla profesjonalistów", login: "Zaloguj się", add: "Dodaj bezpłatny profil", ads: "Ads", menu: "Menu", close: "Zamknij menu", skip: "Przejdź do treści" },
+  nav: { find: "Znajdź eksperta", pros: "Dla profesjonalistów", login: "Zaloguj się", add: "Dodaj bezpłatny profil", panel: "Mój panel", ads: "Ads", menu: "Menu", close: "Zamknij menu", skip: "Przejdź do treści" },
   demo: { banner: "Wersja demonstracyjna. Wszystkie osoby, opinie i terminy są fikcyjne." },
   home: {
     eyebrow: "Wyszukiwarka specjalistów",

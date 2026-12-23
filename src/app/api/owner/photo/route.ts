@@ -7,7 +7,7 @@ import { pool } from "@/lib/db";
 import { jsonError, jsonOk, limited, sameOrigin } from "@/server/http";
 import { ownerErrorResponse, requireUser } from "@/server/owner";
 
-export const UPLOAD_DIR = join(process.cwd(), "data", "uploads");
+const UPLOAD_DIR = join(process.cwd(), "data", "uploads");
 const MAX = 2 * 1024 * 1024;
 
 /** Rozpoznanie typu po sygnaturze pliku — nie ufamy nazwie ani nagłówkowi Content-Type. */
