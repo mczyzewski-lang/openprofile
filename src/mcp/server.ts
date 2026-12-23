@@ -1,5 +1,5 @@
 /**
- * Serwer MCP Open Profile — wyłącznie odczyt. Cztery narzędzia: wyszukiwanie, profil, wolne terminy, link do rezerwacji.
+ * Serwer MCP Profile-ON — wyłącznie odczyt. Cztery narzędzia: wyszukiwanie, profil, wolne terminy, link do rezerwacji.
  * Rezerwację zawsze kończy człowiek na stronie WWW; serwer nie przyjmuje ani nie zwraca danych klienta.
  * Kanał "mcp" w warstwie domenowej ogranicza wyniki do opublikowanych profili z włączonym udostępnianiem przez MCP.
  */
@@ -14,7 +14,7 @@ import { getPublicProfile, resolveExpertId, resolveService, type PublicProfile, 
 import { searchExperts } from "../domain/search/service";
 import { now } from "../lib/clock";
 
-export const SERVER_NAME = "openprofile";
+export const SERVER_NAME = "profile-on";
 export const SERVER_VERSION = "0.1.0";
 export const TOOL_NAMES = ["search_experts", "get_expert_profile", "get_available_slots", "get_booking_link"] as const;
 

@@ -14,11 +14,11 @@ const nextConfig = {
         ],
       },
       {
-        source: "/:prefix(ads|panel|rezerwacja|demo|szukaj|logowanie|dolacz)/:path*",
+        source: "/:prefix(ads|brand|panel|rezerwacja|demo|szukaj|logowanie|dolacz)/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
-        source: "/:prefix(ads|panel|rezerwacja|demo|szukaj|logowanie|dolacz)",
+        source: "/:prefix(ads|brand|panel|rezerwacja|demo|szukaj|logowanie|dolacz)",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];

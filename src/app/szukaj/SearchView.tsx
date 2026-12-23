@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { searchStore, useSearchStore } from "@/client/search-store";
 import { Portrait } from "@/components/Portrait";
+import { MatchDots } from "./MatchDots";
 import type { SearchOutput } from "@/domain/search/service";
 import type { Criterion, CriterionView, Question, SearchResult, SortKey } from "@/domain/search/types";
 import { formatPrice, formatSlotRelative, modeLabel, pluralPl, reviewsLabel } from "@/lib/format";
@@ -171,6 +172,7 @@ export function SearchView() {
                 </div>
               </div>
 
+              {(status === "loading" || (status === "done" && out && out.total > 0)) && <MatchDots key={status === "loading" ? "l" : out?.generatedAt} loading={status === "loading"} results={out?.results ?? []} />}
               {status === "loading" && <ul className="mt-4 space-y-4" aria-hidden="true">{[0, 1, 2].map((i) => <li key={i} className="card h-[268px] p-6"><div className="flex gap-4"><div className="skeleton h-[72px] w-[72px] !rounded-full" /><div className="flex-1 space-y-3"><div className="skeleton h-5 w-1/3" /><div className="skeleton h-4 w-1/2" /><div className="skeleton h-4 w-4/5" /><div className="skeleton h-4 w-3/5" /></div></div></li>)}</ul>}
 
               {(status === "offline" || status === "timeout" || status === "error") && (

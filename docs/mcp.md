@@ -1,6 +1,6 @@
-# Serwer MCP Open Profile
+# Serwer MCP Profile-ON
 
-Serwer [Model Context Protocol](https://modelcontextprotocol.io) pozwala asystentom AI (klientom MCP) wyszukiwać specjalistów w Open Profile, czytać ich publiczne profile, sprawdzać wolne terminy i przygotować link do rezerwacji. Zbudowany na oficjalnym SDK `@modelcontextprotocol/sdk` (1.32.x).
+Serwer [Model Context Protocol](https://modelcontextprotocol.io) pozwala asystentom AI (klientom MCP) wyszukiwać specjalistów w Profile-ON, czytać ich publiczne profile, sprawdzać wolne terminy i przygotować link do rezerwacji. Zbudowany na oficjalnym SDK `@modelcontextprotocol/sdk` (1.32.x).
 
 Najważniejsze zasady:
 
@@ -153,7 +153,7 @@ Przykładowa konfiguracja klienta (styl Claude Desktop, `claude_desktop_config.j
 ```json
 {
   "mcpServers": {
-    "openprofile": {
+    "profile-on": {
       "command": "npx",
       "args": ["tsx", "src/mcp/stdio.ts"],
       "cwd": "/sciezka/do/openprofile",

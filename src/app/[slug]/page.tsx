@@ -119,6 +119,17 @@ export default async function ProfilePage({ params, searchParams }: Props) {
               </details>
             ) : <p className="mt-5 rounded-lg border border-line bg-surface px-4 py-3 text-[14.5px] text-muted">Informacje w tym profilu to deklaracje specjalisty. Uprawnienia nie zostały jeszcze przez nas sprawdzone.</p>}
 
+            {p.gallery.length > 0 && (
+              <ul className="mt-5 grid grid-cols-3 gap-2.5 sm:gap-3" aria-label="Zdjęcia" data-testid="gallery">
+                {p.gallery.map((src, i) => (
+                  <li key={src}><a href={src} target="_blank" rel="noopener" className="block overflow-hidden rounded-xl border border-line">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={src} alt={`${p.name} — zdjęcie ${i + 1} z ${p.gallery.length}`} width={480} height={640} loading={i ? "lazy" : "eager"} className="aspect-[3/4] w-full object-cover transition-transform duration-300 hover:scale-[1.03]" />
+                  </a></li>
+                ))}
+              </ul>
+            )}
+            {p.gallery.length > 0 && p.isDemo && <p className="mt-2 text-[12.5px] text-faint">Zdjęcia poglądowe: fikcyjna osoba, obraz wygenerowany na potrzeby wersji demonstracyjnej.</p>}
             <WhyMatch slug={p.slug} />
             {p.headline && <p className="mt-6 text-[19px] leading-relaxed">{p.headline}</p>}
 

@@ -1,3 +1,4 @@
+import { photoUrlOf } from "../../lib/photos";
 import { z } from "zod";
 import { absoluteUrl, isDemoMode } from "../../config";
 import { type Db, pool, q, q1, tx } from "../../lib/db";
@@ -25,7 +26,7 @@ export class OwnerError extends Error {
 export const RESERVED_SLUGS = new Set([
   "api", "szukaj", "specjalisci", "panel", "ads", "dolacz", "dla-profesjonalistow", "logowanie", "rejestracja", "rezerwacja", "rezerwuj", "demo", "mcp",
   "pomoc", "prywatnosc", "warunki", "zasady-rankingu", "admin", "kontakt", "o-nas", "cennik", "pro", "blog", "sitemap", "robots", "favicon", "icon",
-  "static", "public", "assets", "_next", "next", "well-known", "login", "signup", "search", "help", "profile", "profil", "ustawienia", "konto", "open-profile", "openprofile",
+  "static", "public", "assets", "_next", "next", "well-known", "login", "signup", "search", "help", "profile", "profil", "ustawienia", "konto", "open-profile", "openprofile", "profile-on", "profileon", "brand",
 ]);
 
 export function slugify(input: string): string {
@@ -91,7 +92,7 @@ export async function sendVerifyEmail(userId: string): Promise<void> {
   const { token, hash } = newToken();
   await pool().query(`INSERT INTO email_tokens (token_hash, user_id, purpose, expires_at) VALUES ($1,$2,'verify_email', now() + interval '48 hours')`, [hash, userId]);
   await mailer().send({
-    to: u.email, kind: "verify_email", subject: "Potwierdź adres e-mail w Open Profile",
+    to: u.email, kind: "verify_email", subject: "Potwierdź adres e-mail w Profile-ON",
     text: `Dzień dobry ${u.name},\n\naby opublikować profil, potwierdź adres e-mail (link ważny 48 godzin):\n${absoluteUrl(`/api/verify-email?token=${token}`)}\n\nJeśli to nie Ty zakładałeś konto, zignoruj tę wiadomość.`,
   });
 }
@@ -148,7 +149,7 @@ export async function getOwnExpert(actor: Actor, db: Db = pool()): Promise<OwnEx
     headline: x.headline as string, about: x.about as string, helps: (x.helps as string[]) ?? [], notDoing: (x.not_doing as string[]) ?? [],
     faq: (x.faq as { q: string; a: string }[]) ?? [], cancellationPolicy: x.cancellation_policy as string, city: x.city as string, languages: x.languages as string[],
     offersOnline: x.offers_online as boolean, offersInPerson: x.offers_in_person as boolean, timezone: x.timezone as string,
-    portrait: (x.portrait as Record<string, unknown>) ?? {}, photoUrl: x.photo_path ? `/api/photos/${x.photo_path}` : null,
+    portrait: (x.portrait as Record<string, unknown>) ?? {}, photoUrl: photoUrlOf(x.photo_path as string | null),
     yearsExperience: x.years_experience as number | null, bufferBeforeMin: x.buffer_before_min as number, bufferAfterMin: x.buffer_after_min as number,
     minNoticeHours: x.min_notice_hours as number, mcpEnabled: x.mcp_enabled as boolean, indexingEnabled: x.indexing_enabled as boolean,
     onboarding: (x.onboarding as Record<string, unknown>) ?? {}, plan: x.plan as string, publishedAt: (x.published_at as Date | null)?.toISOString() ?? null,

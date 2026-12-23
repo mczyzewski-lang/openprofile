@@ -33,9 +33,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <LoginForm
             next={next}
             demoAccounts={demo ? [
-              { id: "anna", label: "Anna Malinowska", note: "radczyni prawna · profil opublikowany", email: "anna@demo.openprofile.test", password: "demo1234", to: "/panel" },
-              { id: "tomasz", label: "Tomasz Wierzbicki", note: "drugi profil demonstracyjny", email: "tomasz@demo.openprofile.test", password: "demo1234", to: "/panel" },
-              { id: "admin", label: "Administrator", note: "warsztat reklam", email: "admin@demo.openprofile.test", password: "demo1234", to: "/ads" },
+              { id: "anna", label: "Anna Malinowska", note: "radczyni prawna · profil opublikowany", email: "anna@demo.profile-on.test", password: "demo1234", to: "/panel" },
+              { id: "tomasz", label: "Tomasz Wierzbicki", note: "drugi profil demonstracyjny", email: "tomasz@demo.profile-on.test", password: "demo1234", to: "/panel" },
+              { id: "admin", label: "Administrator", note: "warsztat reklam", email: "admin@demo.profile-on.test", password: "demo1234", to: "/ads" },
             ] : null}
           />
         </div>

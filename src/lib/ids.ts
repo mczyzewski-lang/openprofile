@@ -22,5 +22,5 @@ export function bookingCode(): string {
   const bytes = randomBytes(6);
   let s = "";
   for (let i = 0; i < 6; i++) s += ALPHABET[bytes[i] % ALPHABET.length].toUpperCase();
-  return `OP-${s}`;
+  return `ON-${s}`;
 }

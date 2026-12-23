@@ -1,5 +1,6 @@
 "use client";
 
+import { BigSwitch } from "@/components/brand/BigSwitch";
 import { useEffect, useState } from "react";
 import { type Checklist, ownerAction } from "./api";
 import { Check, ErrorBox, Segmented } from "./ui";
@@ -87,7 +88,7 @@ export function StepPublish({ expert, demo, baseUrl, refresh, goTo, checklist }:
 
         <div className="min-w-0 lg:order-1">
           <p className="rounded-[14px] bg-soft px-4 py-3.5 text-[15px] text-accent-strong">
-            Po publikacji profil jest publiczny pod adresem <span className="break-all font-bold">{url}</span> — zobaczy go każdy, kto ma link, i może pojawić się w wyszukiwarce Open Profile.
+            Po publikacji profil jest publiczny pod adresem <span className="break-all font-bold">{url}</span> — zobaczy go każdy, kto ma link, i może pojawić się w wyszukiwarce Profile-ON.
           </p>
 
           <section aria-labelledby="vis-h" className="mt-8">
@@ -96,7 +97,7 @@ export function StepPublish({ expert, demo, baseUrl, refresh, goTo, checklist }:
             <div className="mt-2 divide-y divide-line border-y border-line">
               <Toggle id="t-mcp" testid="wizard-toggle-mcp" title="Udostępniaj publiczny profil aplikacjom AI przez MCP" checked={vis.mcp} disabled={busy !== null}
                 onChange={(v) => { setVis((s) => ({ ...s, mcp: v })); void run("mcp", () => ownerAction("visibility.set", expert.id, { mcpEnabled: v }).catch((e) => { setVis((s) => ({ ...s, mcp: !v })); throw e; }), v ? "Udostępnianie przez MCP włączone." : "Udostępnianie przez MCP wyłączone."); }}>
-                Udostępniamy tylko dane publiczne z profilu. Działa wyłącznie wtedy, gdy klient sam podłączy Open Profile w swojej aplikacji AI. Nie gwarantuje obecności w odpowiedziach asystentów.
+                Udostępniamy tylko dane publiczne z profilu. Działa wyłącznie wtedy, gdy klient sam podłączy Profile-ON w swojej aplikacji AI. Nie gwarantuje obecności w odpowiedziach asystentów.
               </Toggle>
               <Toggle id="t-index" title="Pozwól wyszukiwarkom indeksować profil" checked={vis.index} disabled={busy !== null}
                 onChange={(v) => { setVis((s) => ({ ...s, index: v })); void run("index", () => ownerAction("visibility.set", expert.id, { indexingEnabled: v }).catch((e) => { setVis((s) => ({ ...s, index: !v })); throw e; }), v ? "Indeksowanie dozwolone." : "Indeksowanie wyłączone."); }}>
@@ -165,11 +166,14 @@ export function StepPublish({ expert, demo, baseUrl, refresh, goTo, checklist }:
 
           <div className="mt-6"><ErrorBox error={error} /></div>
 
+          <section aria-labelledby="on-h" className="mt-8">
+            <h2 id="on-h" className="sr-only">Publikacja</h2>
+            <BigSwitch testid="wizard-publish" on={busy === "publish"} busy={busy === "publish"} disabled={busy !== null} onToggle={() => void publish()}
+              labelOff="Włącz swoją widoczność" labelOn="Włączam…" hint="Jednym ruchem publikujesz profil. Klienci znajdą Cię w wyszukiwarce, a przy włączonym MCP także przez asystentów AI." />
+          </section>
+
           <div className="mt-8 flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
             <button type="button" data-testid="wizard-back" className="btn btn-secondary" onClick={() => goTo(3)} disabled={busy !== null}>Wstecz</button>
-            <button type="button" data-testid="wizard-publish" className="btn btn-primary btn-lg" onClick={() => void publish()} disabled={busy !== null}>
-              {busy === "publish" ? "Publikowanie…" : "Opublikuj profil"}
-            </button>
           </div>
         </div>
       </div>

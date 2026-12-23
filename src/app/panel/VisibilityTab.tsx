@@ -97,7 +97,7 @@ export function VisibilityTab() {
           <Toggle
             testId="panel-toggle-mcp" checked={expert.mcpEnabled} disabled={vis.busy} label="Udostępniaj publiczny profil aplikacjom AI przez MCP"
             onChange={(v) => void vis.run(() => call("visibility.set", { mcpEnabled: v }), v ? "Włączono udostępnianie przez MCP." : "Wyłączono udostępnianie przez MCP.")}
-            description="Dotyczy tylko danych publicznych — tych samych, które widać na Twoim profilu. Działa wyłącznie wtedy, gdy ktoś podłączy Open Profile w swoim kliencie AI. Nie gwarantuje obecności w odpowiedziach asystentów."
+            description="Dotyczy tylko danych publicznych — tych samych, które widać na Twoim profilu. Działa wyłącznie wtedy, gdy ktoś podłączy Profile-ON w swoim kliencie AI. Nie gwarantuje obecności w odpowiedziach asystentów."
           />
           <div className="border-t border-line pt-6">
             <Toggle

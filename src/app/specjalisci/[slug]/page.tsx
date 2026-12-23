@@ -1,3 +1,4 @@
+import { photoUrlOf } from "@/lib/photos";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -56,7 +57,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
             const name = `${r.first_name} ${r.last_name}`;
             return (
               <li key={r.slug}><Link href={`/${r.slug}`} className="card flex h-full gap-4 p-5 hover:border-accent" data-testid="category-expert">
-                <Portrait name={name} portrait={r.portrait} photoUrl={r.photo_path ? `/api/photos/${r.photo_path}` : null} size={64} />
+                <Portrait name={name} portrait={r.portrait} photoUrl={photoUrlOf(r.photo_path)} size={64} />
                 <span className="min-w-0"><span className="block text-[17px] font-bold leading-tight">{name}</span>
                   <span className="block text-[14.5px] text-muted">{r.title} · {modeLabel(r.offers_online, r.offers_in_person, r.city)}</span>
                   <span className="mt-1.5 block text-[15px]">{r.headline}</span>

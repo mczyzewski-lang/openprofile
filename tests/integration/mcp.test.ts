@@ -28,7 +28,7 @@ const textOf = (r: ToolResult) => r.content.map((c) => c.text ?? "").join("\n");
 
 beforeAll(async () => {
   server = createServer();
-  client = new Client({ name: "openprofile-test", version: "0.0.0" });
+  client = new Client({ name: "profile-on-test", version: "0.0.0" });
   const [a, b] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(a), client.connect(b)]);
 });
@@ -186,12 +186,12 @@ describe("MCP: transport stdio", () => {
   it("uruchamia się przez npx tsx, mówi wyłącznie protokołem i odpowiada na wywołania", async () => {
     const env = Object.fromEntries(Object.entries(process.env).filter((e): e is [string, string] => typeof e[1] === "string"));
     const transport = new StdioClientTransport({ command: "npx", args: ["tsx", "src/mcp/stdio.ts"], env, stderr: "pipe" });
-    const c = new Client({ name: "openprofile-stdio-test", version: "0.0.0" });
+    const c = new Client({ name: "profile-on-stdio-test", version: "0.0.0" });
     const errors: Error[] = [];
     transport.onerror = (e) => errors.push(e);
     try {
       await c.connect(transport);
-      expect(c.getServerVersion()?.name).toBe("openprofile");
+      expect(c.getServerVersion()?.name).toBe("profile-on");
       const { tools } = await c.listTools();
       expect(tools).toHaveLength(4);
       const r = (await c.callTool({ name: "search_experts", arguments: { query: QUERY, limit: 3 } })) as ToolResult;

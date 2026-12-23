@@ -1,4 +1,4 @@
-# Open Profile
+# Profile-ON
 
 Wyszukiwarka specjalistów z rezerwacją terminu. Klient opisuje sytuację własnymi słowami (lub dyktuje ją głosowo), widzi rozpoznane warunki, porównuje osoby, które je potwierdzają, i rezerwuje realny wolny termin. Specjalista zakłada bezpłatny profil w kreatorze, a ten sam profil jest dostępny w wyszukiwarce i przez serwer MCP dla asystentów AI.
 
@@ -22,9 +22,9 @@ Tryb demonstracyjny (`DEMO_MODE=true`) działa wyłącznie wtedy, gdy `PUBLIC_BA
 
 | Konto | Rola |
 |---|---|
-| `anna@demo.openprofile.test` | specjalistka z opublikowanym profilem (radczyni prawna) |
-| `tomasz@demo.openprofile.test` | specjalista z opublikowanym profilem (adwokat) |
-| `admin@demo.openprofile.test` | administrator — warsztat `/ads` |
+| `anna@demo.profile-on.test` | specjalistka z opublikowanym profilem (radczyni prawna) |
+| `tomasz@demo.profile-on.test` | specjalista z opublikowanym profilem (adwokat) |
+| `admin@demo.profile-on.test` | administrator — warsztat `/ads` |
 
 ## Najważniejsze ekrany
 
@@ -39,10 +39,11 @@ Tryb demonstracyjny (`DEMO_MODE=true`) działa wyłącznie wtedy, gdy `PUBLIC_BA
 | `/dla-profesjonalistow`, `/dolacz` | oferta dla specjalistów i kreator profilu |
 | `/panel` | wizyty, usługi, dostępność, profil, widoczność, statystyki, plan Pro |
 | `/ads` | warsztat 14 kreacji reklamowych (demo lub administrator z flagą) |
+| `/brand` | robocze porównanie 4 wariantów logotypu z animacją OFF → ON |
 | `/demo/skrzynka` | lokalna skrzynka wiadomości (nic nie jest wysyłane naprawdę) |
 | `/zasady-rankingu`, `/prywatnosc`, `/warunki`, `/pomoc` | treści informacyjne; prawne oznaczone jako robocze |
 
-Zrzuty ekranu: [`docs/screenshots`](docs/screenshots). Propozycje symbolu marki: [`docs/brand/logo-propozycje.png`](docs/brand/logo-propozycje.png).
+Zrzuty ekranu: [`docs/screenshots`](docs/screenshots). Warianty logotypu do porównania: strona `/brand`.
 
 ### Ścieżka demonstracyjna
 
@@ -50,7 +51,7 @@ Zrzuty ekranu: [`docs/screenshots`](docs/screenshots). Propozycje symbolu marki:
 2. Sprawdź rozpoznane warunki; kliknij dowolny, by zmienić wagę albo go usunąć.
 3. Porównaj trzy pierwsze osoby — przy Annie Malinowskiej zobaczysz „Do potwierdzenia”.
 4. Otwórz profil Tomasza Wierzbickiego, wybierz termin, podaj imię i e-mail, potwierdź.
-5. Zaloguj się jako `tomasz@demo.openprofile.test` — rezerwacja jest w `/panel`.
+5. Zaloguj się jako `tomasz@demo.profile-on.test` — rezerwacja jest w `/panel`.
 6. Załóż nowy profil w `/dolacz`, potwierdź e-mail w `/demo/skrzynka`, opublikuj — profil pojawia się w wyszukiwarce i w MCP.
 
 ## Jak działa wyszukiwanie

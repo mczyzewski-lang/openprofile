@@ -1,3 +1,4 @@
+import { photoUrlOf } from "../../lib/photos";
 import { DateTime } from "luxon";
 import { z } from "zod";
 import { absoluteUrl, ai, brand, search as cfg } from "../../config";
@@ -343,7 +344,7 @@ function evaluate(
   const result: SearchResult = {
     expertId: e.public_id, slug: e.slug, url: absoluteUrl(`/${e.slug}`), name: `${e.first_name} ${e.last_name}`, title: e.title, professionKey: e.profession_key,
     headline: e.headline, city: e.city, offersOnline: e.offers_online, offersInPerson: e.offers_in_person, portrait: e.portrait ?? {},
-    photoUrl: e.photo_path ? `/api/photos/${e.photo_path}` : null,
+    photoUrl: photoUrlOf(e.photo_path),
     verification: verified.length ? { status: "verified", label: verified[0].scope } : { status: "none", label: "" },
     rating: { average: e.rating_count ? Math.round((e.rating_sum / e.rating_count) * 10) / 10 : null, count: e.rating_count }, isNew: e.rating_count === 0,
     service: service ? { id: service.public_id, name: service.name, durationMin: service.duration_min, priceMinor: service.price_minor, currency: service.currency, note: service.price_note } : null,

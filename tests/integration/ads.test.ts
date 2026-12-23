@@ -35,49 +35,49 @@ describe("canAccessAds", () => {
   });
 
   it("DEMO_MODE poza localhost nie jest trybem demo → bez flagi odmowa", async () => {
-    env(true, false, "https://openprofile.example");
+    env(true, false, "https://profile-on.example");
     expect(await canAccessAds()).toBe(false);
   });
 
   it("poza demo, bez flagi: odmowa nawet dla administratora", async () => {
-    env(false, false, "https://openprofile.example");
-    await pool().query(`UPDATE users SET is_demo = false WHERE email = 'admin@demo.openprofile.test'`);
+    env(false, false, "https://profile-on.example");
+    await pool().query(`UPDATE users SET is_demo = false WHERE email = 'admin@demo.profile-on.test'`);
     try {
-      session.userId = await userId("admin@demo.openprofile.test");
+      session.userId = await userId("admin@demo.profile-on.test");
       expect(await canAccessAds()).toBe(false);
     } finally {
-      await pool().query(`UPDATE users SET is_demo = true WHERE email = 'admin@demo.openprofile.test'`);
+      await pool().query(`UPDATE users SET is_demo = true WHERE email = 'admin@demo.profile-on.test'`);
     }
   });
 
   it("poza demo, z flagą: odmowa bez sesji i dla zwykłego właściciela profilu", async () => {
-    env(false, true, "https://openprofile.example");
+    env(false, true, "https://profile-on.example");
     expect(await canAccessAds()).toBe(false);
-    await pool().query(`UPDATE users SET is_demo = false WHERE email = 'tomasz@demo.openprofile.test'`);
+    await pool().query(`UPDATE users SET is_demo = false WHERE email = 'tomasz@demo.profile-on.test'`);
     try {
       // Token twierdzi „admin”, ale rola pochodzi z bazy.
-      session.userId = await userId("tomasz@demo.openprofile.test");
+      session.userId = await userId("tomasz@demo.profile-on.test");
       expect((await currentUser())?.role).toBe("owner");
       expect(await canAccessAds()).toBe(false);
     } finally {
-      await pool().query(`UPDATE users SET is_demo = true WHERE email = 'tomasz@demo.openprofile.test'`);
+      await pool().query(`UPDATE users SET is_demo = true WHERE email = 'tomasz@demo.profile-on.test'`);
     }
   });
 
   it("poza demo, z flagą: dostęp tylko dla zalogowanego administratora", async () => {
-    env(false, true, "https://openprofile.example");
-    await pool().query(`UPDATE users SET is_demo = false WHERE email = 'admin@demo.openprofile.test'`);
+    env(false, true, "https://profile-on.example");
+    await pool().query(`UPDATE users SET is_demo = false WHERE email = 'admin@demo.profile-on.test'`);
     try {
-      session.userId = await userId("admin@demo.openprofile.test");
+      session.userId = await userId("admin@demo.profile-on.test");
       expect(await canAccessAds()).toBe(true);
     } finally {
-      await pool().query(`UPDATE users SET is_demo = true WHERE email = 'admin@demo.openprofile.test'`);
+      await pool().query(`UPDATE users SET is_demo = true WHERE email = 'admin@demo.profile-on.test'`);
     }
   });
 
   it("konto demonstracyjne nie działa poza trybem demo", async () => {
-    env(false, true, "https://openprofile.example");
-    session.userId = await userId("admin@demo.openprofile.test");
+    env(false, true, "https://profile-on.example");
+    session.userId = await userId("admin@demo.profile-on.test");
     expect(await currentUser()).toBeNull();
     expect(await canAccessAds()).toBe(false);
   });

@@ -7,7 +7,7 @@ export function bookingIcs(b: { code: string; startsAt: Date; endsAt: Date; serv
   const lines = [
     "BEGIN:VCALENDAR", "VERSION:2.0", `PRODID:-//${brand.name}//Rezerwacje//PL`, "CALSCALE:GREGORIAN",
     `METHOD:${b.cancelled ? "CANCEL" : "PUBLISH"}`, "BEGIN:VEVENT",
-    `UID:${b.code}@openprofile`, `DTSTAMP:${stamp(b.createdAt)}`, `DTSTART:${stamp(b.startsAt)}`, `DTEND:${stamp(b.endsAt)}`,
+    `UID:${b.code}@profile-on`, `DTSTAMP:${stamp(b.createdAt)}`, `DTSTART:${stamp(b.startsAt)}`, `DTEND:${stamp(b.endsAt)}`,
     `SUMMARY:${esc(`${b.serviceName} — ${b.expertName}`)}`, `LOCATION:${esc(b.place)}`,
     `DESCRIPTION:${esc(`Rezerwacja ${b.code} w ${brand.name}. Zmiana lub odwołanie: ${b.url}`)}`,
     `STATUS:${b.cancelled ? "CANCELLED" : "CONFIRMED"}`, "END:VEVENT", "END:VCALENDAR",

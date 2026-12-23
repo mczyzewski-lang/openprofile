@@ -3,7 +3,7 @@
  * o tym samym kształcie i wybór w src/i18n/index.ts.
  */
 export const pl = {
-  nav: { find: "Znajdź eksperta", pros: "Dla profesjonalistów", login: "Zaloguj się", add: "Dodaj bezpłatny profil", panel: "Mój panel", ads: "Ads", menu: "Menu", close: "Zamknij menu", skip: "Przejdź do treści" },
+  nav: { find: "Znajdź eksperta", pros: "Dla profesjonalistów", login: "Zaloguj się", add: "Dodaj bezpłatny profil", panel: "Mój panel", ads: "Ads", brand: "Brand", menu: "Menu", close: "Zamknij menu", skip: "Przejdź do treści" },
   demo: { banner: "Wersja demonstracyjna. Wszystkie osoby, opinie i terminy są fikcyjne." },
   home: {
     eyebrow: "Wyszukiwarka specjalistów",
@@ -46,7 +46,7 @@ export const pl = {
     b2bCta: "Stwórz bezpłatny profil",
   },
   footer: {
-    categories: "Specjaliści", help: "Pomoc", company: "Open Profile",
+    categories: "Specjaliści", help: "Pomoc", company: "Profile-ON",
     links: { ranking: "Zasady rankingu", privacy: "Prywatność", terms: "Warunki korzystania", helpCenter: "Pomoc i kontakt", pros: "Dla profesjonalistów", find: "Znajdź eksperta" },
     legalNote: "Treści prawne mają charakter roboczy i wymagają weryfikacji przed wdrożeniem.",
     demoNote: "Dane demonstracyjne: fikcyjne osoby i opinie.",

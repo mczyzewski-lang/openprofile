@@ -6,7 +6,7 @@ import { formatLong, formatPrice } from "@/lib/format";
 import { ConfirmDialog, FeedbackLine, MODE_LABEL, type PanelBooking, Section, capitalize, useAction, usePanel } from "./shared";
 
 export const SOURCE_LABEL: Record<string, string> = {
-  catalog: "Katalog Open Profile", direct_link: "Twój link", mcp: "Asystent AI (MCP)", unknown: "Nieznane źródło",
+  catalog: "Katalog Profile-ON", direct_link: "Twój link", mcp: "Asystent AI (MCP)", unknown: "Nieznane źródło",
 };
 const STATUS_LABEL: Record<string, string> = { confirmed: "Potwierdzona", cancelled: "Odwołana", completed: "Odbyła się", no_show: "Klient nie przyszedł" };
 export const PROFILE_STATUS: Record<string, { label: string; note: string; cls: string }> = {

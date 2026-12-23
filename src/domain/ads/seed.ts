@@ -7,7 +7,7 @@ export type AdSeed = {
 };
 
 export const AD_CTA = "Zarejestruj się";
-export const AD_DESCRIPTION = "Bezpłatny profil w Open Profile";
+export const AD_DESCRIPTION = "Bezpłatny profil w Profile-ON";
 export const adLink = (id: string) => `/dla-profesjonalistow?utm_source=meta&utm_medium=paid_social&utm_campaign=experts_pl&utm_content=${id}`;
 
 /** Kreacje startowe. Nie obiecują leadów, pozycji w AI ani weryfikacji, której nie ma. */
@@ -23,7 +23,7 @@ export const AD_SEEDS: AdSeed[] = [
   { id: "A02", audience: "Uniwersalne", benefit: "Rezerwacje", format: "Wideo / obraz", hook: "Twoja strona może się kończyć rezerwacją.", altHook: "Klient przeczytał Twoją ofertę. Co może zrobić od razu?",
     body: "Pokaż, komu pomagasz, jak pracujesz i ile trwa spotkanie. Dodaj kalendarz, żeby klient od razu mógł wybrać termin.", headline: "Załóż bezpłatną stronę eksperta", visual: "Przewinięcie profilu do terminu i potwierdzenia" },
   { id: "A03", audience: "Uniwersalne", benefit: "Wyszukiwanie", format: "Obraz + wideo 15 s", hook: "Co wpisuje klient, który jeszcze nie zna Twojego nazwiska?", altHook: "Klient nie zna nazwy Twojej specjalizacji. Zna swoją sytuację.",
-    body: "Zwykle potrafi opisać swoją sytuację. Uzupełnij profil o konkretne sprawy, w których pomagasz. AI w Open Profile wykorzysta te informacje przy dopasowaniu.", headline: "Daj się znaleźć po doświadczeniu", visual: "Zapytanie przechodzi w podświetlone fragmenty profilu",
+    body: "Zwykle potrafi opisać swoją sytuację. Uzupełnij profil o konkretne sprawy, w których pomagasz. AI w Profile-ON wykorzysta te informacje przy dopasowaniu.", headline: "Daj się znaleźć po doświadczeniu", visual: "Zapytanie przechodzi w podświetlone fragmenty profilu",
     video: [
       { t: "0–3 s", text: "Hook: „Co wpisuje klient, który jeszcze nie zna Twojego nazwiska?” na tle pustego pola wyszukiwania." },
       { t: "3–8 s", text: "Sytuacja: w polu pojawia się opis sprawy zwykłymi słowami, bez nazwy specjalizacji." },
@@ -41,7 +41,7 @@ export const AD_SEEDS: AdSeed[] = [
       { t: "12–15 s", text: "CTA: „Zamień polecenie w prostą drogę do spotkania.” + przycisk „Zarejestruj się”." },
     ] },
   { id: "A06", audience: "Uniwersalne", benefit: "Asystenci AI", format: "Obraz", hook: "Twój profil może być czytelny także dla asystentów AI.", altHook: "Ty decydujesz, czy aplikacje AI mogą wyszukać Twój publiczny profil.",
-    body: "Opisz specjalizacje, usługi i dostępność. Jeśli włączysz udostępnianie, połączone z Open Profile aplikacje AI będą mogły wyszukać Twój publiczny profil.", headline: "Przygotuj profil do wyszukiwania przez AI", visual: "Widok zgody i przykładowe wyszukanie w podłączonym kliencie" },
+    body: "Opisz specjalizacje, usługi i dostępność. Jeśli włączysz udostępnianie, połączone z Profile-ON aplikacje AI będą mogły wyszukać Twój publiczny profil.", headline: "Przygotuj profil do wyszukiwania przez AI", visual: "Widok zgody i przykładowe wyszukanie w podłączonym kliencie" },
   { id: "A07", audience: "Prawo", benefit: "Oferta", format: "Obraz", hook: "„Prawo gospodarcze” to dopiero początek.", altHook: "Klient nie szuka „prawa gospodarczego”. Szuka kogoś od swojego sporu.",
     body: "Pokaż, czy zajmujesz się sporami wspólników, negocjacjami lub reprezentacją w sądzie. Dodaj zakres konsultacji i sposób umawiania spotkań.", headline: "Pokaż, jakie sprawy prowadzisz", visual: "Ogólna etykieta rozwija się w trzy konkretne usługi" },
   { id: "A08", audience: "Prawo", benefit: "Rezerwacje", format: "Obraz", hook: "Co obejmuje pierwsza konsultacja w kancelarii?", altHook: "Ile trwa i ile kosztuje pierwsza rozmowa z Tobą?",

@@ -6,7 +6,7 @@ const rows: AdRow[] = AD_SEEDS.map((a) => ({
   id: a.id, audience: a.audience, benefit: a.benefit, format: a.format, hook: a.hook, altHook: a.altHook, body: a.body, headline: a.headline,
   description: AD_DESCRIPTION, cta: AD_CTA, visual: a.visual, video: a.video ?? null, status: "idea", notes: "",
 }));
-const linkFor = (id: string) => `https://openprofile.example${adLink(id)}`;
+const linkFor = (id: string) => `https://profile-on.example${adLink(id)}`;
 
 /** Minimalny parser CSV (RFC 4180) do sprawdzenia, że eksport da się poprawnie odczytać. */
 function parseCsv(text: string): string[][] {
@@ -51,11 +51,11 @@ describe("adsToCsv", () => {
     const parsed = parseCsv(csv.slice(1));
     const a01 = parsed[1];
     expect(a01[4]).toBe("„A ile to kosztuje i kiedy ma Pan czas?”");
-    expect(a01[8]).toBe("Bezpłatny profil w Open Profile");
+    expect(a01[8]).toBe("Bezpłatny profil w Profile-ON");
     expect(a01[9]).toBe("Zarejestruj się");
     expect(a01[11].startsWith("0–3 s: Hook na ekranie")).toBe(true);
     expect(a01[11].split(" | ")).toHaveLength(4);
-    expect(a01[12]).toBe("https://openprofile.example/dla-profesjonalistow?utm_source=meta&utm_medium=paid_social&utm_campaign=experts_pl&utm_content=A01");
+    expect(a01[12]).toBe("https://profile-on.example/dla-profesjonalistow?utm_source=meta&utm_medium=paid_social&utm_campaign=experts_pl&utm_content=A01");
     expect(a01[13]).toBe("Pomysł");
     expect(parsed[2][11]).toBe("");
     expect(parsed[14][5]).toBe("Pierwsza wizyta i kontrolna to dwie różne usługi. Pokaż różnicę.");

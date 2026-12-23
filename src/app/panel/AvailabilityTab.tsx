@@ -247,11 +247,11 @@ function GoogleCalendar() {
       </>
     );
   } else if (c.state === "error") {
-    body = <p role="status" className="rounded-[14px] bg-warn-soft px-4 py-3 text-[14.5px] font-semibold text-warn">Synchronizacja z Google Calendar nie działa: {c.message}. Terminy wyliczamy z Twoich godzin i rezerwacji w Open Profile.</p>;
+    body = <p role="status" className="rounded-[14px] bg-warn-soft px-4 py-3 text-[14.5px] font-semibold text-warn">Synchronizacja z Google Calendar nie działa: {c.message}. Terminy wyliczamy z Twoich godzin i rezerwacji w Profile-ON.</p>;
   } else if (c.state === "not_connected") {
-    body = <p className="text-[15.5px] text-muted">Kalendarz Google nie jest podłączony. Terminy wyliczamy z Twoich godzin i rezerwacji w Open Profile.</p>;
+    body = <p className="text-[15.5px] text-muted">Kalendarz Google nie jest podłączony. Terminy wyliczamy z Twoich godzin i rezerwacji w Profile-ON.</p>;
   } else {
-    body = <p className="text-[15.5px] text-muted">Integracja z Google Calendar nie jest skonfigurowana w tym środowisku. Terminy wyliczamy z Twoich godzin i rezerwacji w Open Profile.</p>;
+    body = <p className="text-[15.5px] text-muted">Integracja z Google Calendar nie jest skonfigurowana w tym środowisku. Terminy wyliczamy z Twoich godzin i rezerwacji w Profile-ON.</p>;
   }
   return (
     <Section id="dostepnosc-kalendarz" title="Kalendarz Google">

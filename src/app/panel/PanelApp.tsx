@@ -129,7 +129,7 @@ export function PanelApp({ userName }: { userName: string }) {
       {load.state === "no_expert" && (
         <div className="card mt-8 max-w-[640px] p-6 sm:p-8">
           <h2 className="text-[20px] font-bold">To konto nie ma jeszcze profilu specjalisty</h2>
-          <p className="mt-2 text-muted">Panel służy do prowadzenia własnego profilu: usług, godzin i wizyt. Jeśli chcesz przyjmować klientów przez Open Profile, załóż profil — to bezpłatne.</p>
+          <p className="mt-2 text-muted">Panel służy do prowadzenia własnego profilu: usług, godzin i wizyt. Jeśli chcesz przyjmować klientów przez Profile-ON, załóż profil — to bezpłatne.</p>
           <Link href="/dolacz" className="btn btn-primary mt-5">Załóż profil</Link>
         </div>
       )}

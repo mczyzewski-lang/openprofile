@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { SignalOn } from "@/components/brand/BigSwitch";
 import { Portrait } from "@/components/Portrait";
 import { copyText, placeLabel, postJson, priceLabel } from "./api";
 import type { StepProps } from "./Wizard";
@@ -24,7 +25,11 @@ export function StepSuccess({ expert, baseUrl }: StepProps) {
 
   return (
     <>
-      <p className="mt-3 text-[17px] text-muted">Masz własny link. Wyślij go klientom, z którymi już pracujesz — to najprostszy sposób, żeby zaczęli z niego korzystać.</p>
+      <div className="mt-6 flex flex-col items-center gap-5 rounded-[22px] bg-[#ECFDF5] px-5 py-8 text-center" data-testid="wizard-on">
+        <SignalOn height={76} />
+        <p className="text-[26px] font-extrabold leading-tight tracking-tight md:text-[32px]">You&apos;re ON! <span className="block text-[#047857]">Twój profil jest aktywny.</span></p>
+      </div>
+      <p className="mt-6 text-[17px] text-muted">Masz własny link. Wyślij go klientom, z którymi już pracujesz — to najprostszy sposób, żeby zaczęli z niego korzystać.</p>
       <p aria-live="polite" className="sr-only">{copied && !copied.endsWith("-error") ? "Skopiowano do schowka." : ""}</p>
 
       <div className="mt-7 rounded-[22px] bg-soft p-5 md:p-7">

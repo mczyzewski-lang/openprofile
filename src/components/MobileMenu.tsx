@@ -14,7 +14,7 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
     if (!open && d.open) d.close();
   }, [open]);
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button type="button" aria-label={m.nav.menu} aria-expanded={open} onClick={() => setOpen(true)} className="-ml-2 inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-soft">
         <Menu size={22} aria-hidden="true" />
       </button>

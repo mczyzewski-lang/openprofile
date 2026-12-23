@@ -1,4 +1,4 @@
-# Plan realizacji MVP Open Profile
+# Plan realizacji MVP Profile-ON
 
 1. Fundament: Next.js (App Router) + TypeScript + Tailwind, PostgreSQL 16 + pgvector, migracje SQL, konfiguracja marki.
 2. Domena (wspólna dla WWW i MCP): leksykon i interpretacja zapytań, indeks wyszukiwania, ranking, uzasadnienia, dostępność, rezerwacje.

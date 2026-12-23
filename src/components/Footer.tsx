@@ -39,7 +39,7 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <div className="container-page flex flex-col gap-1 py-5 text-[13px] text-faint md:flex-row md:justify-between">
-          <span>© {new Date().getFullYear()} Open Profile. {f.legalNote}</span>
+          <span>© {new Date().getFullYear()} Profile-ON. {f.legalNote}</span>
           {isDemoMode() && <span>{f.demoNote}</span>}
         </div>
       </div>

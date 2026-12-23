@@ -1,3 +1,4 @@
+import { photoUrlOf } from "../../lib/photos";
 import { absoluteUrl } from "../../config";
 import { type Db, pool, q, q1 } from "../../lib/db";
 
@@ -19,7 +20,7 @@ export type PublicProfile = {
   expertId: string; slug: string; url: string; firstName: string; lastName: string; name: string; title: string;
   professionKey: string | null; categoryKey: string | null; headline: string; about: string; helps: string[]; notDoing: string[];
   faq: { q: string; a: string }[]; cancellationPolicy: string; city: string; languages: string[]; offersOnline: boolean; offersInPerson: boolean;
-  timezone: string; portrait: Record<string, unknown>; photoUrl: string | null; yearsExperience: number | null;
+  timezone: string; portrait: Record<string, unknown>; photoUrl: string | null; gallery: string[]; yearsExperience: number | null;
   locations: { label: string; address: string; city: string }[];
   evidence: PublicEvidence[]; services: PublicService[]; reviews: PublicReview[];
   rating: { average: number | null; count: number }; verifications: PublicVerification[];
@@ -30,7 +31,7 @@ type ExpertRow = {
   id: string; public_id: string; slug: string; status: string; first_name: string; last_name: string; title: string; profession_key: string | null;
   category_key: string | null; headline: string; about: string; helps: string[]; not_doing: string[]; faq: { q: string; a: string }[]; cancellation_policy: string;
   city: string; languages: string[]; offers_online: boolean; offers_in_person: boolean; timezone: string; portrait: Record<string, unknown>; photo_path: string | null;
-  years_experience: number | null; mcp_enabled: boolean; indexing_enabled: boolean; is_demo: boolean; published_at: Date | null; updated_at: Date;
+  gallery: string[] | null; years_experience: number | null; mcp_enabled: boolean; indexing_enabled: boolean; is_demo: boolean; published_at: Date | null; updated_at: Date;
 };
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -70,7 +71,7 @@ async function hydrate(e: ExpertRow, db: Db): Promise<PublicProfile> {
     name: `${e.first_name} ${e.last_name}`.trim(), title: e.title, professionKey: e.profession_key, categoryKey: e.category_key,
     headline: e.headline, about: e.about, helps: e.helps ?? [], notDoing: e.not_doing ?? [], faq: e.faq ?? [], cancellationPolicy: e.cancellation_policy,
     city: e.city, languages: e.languages, offersOnline: e.offers_online, offersInPerson: e.offers_in_person, timezone: e.timezone,
-    portrait: e.portrait ?? {}, photoUrl: e.photo_path ? `/api/photos/${e.photo_path}` : null, yearsExperience: e.years_experience, locations,
+    portrait: e.portrait ?? {}, photoUrl: photoUrlOf(e.photo_path), gallery: (e.gallery ?? []).filter((g) => g.startsWith("/")), yearsExperience: e.years_experience, locations,
     evidence: evidence.map((x) => ({ id: x.public_id, tag: x.tag, status: x.status, kind: x.kind, section: x.section, text: x.public_excerpt, source: x.source, sourceDate: x.source_date })),
     services: services.map((s) => ({ id: s.public_id, name: s.name, description: s.description, includes: s.includes, priceNote: s.price_note, durationMin: s.duration_min, priceMinor: s.price_minor, currency: s.currency, mode: s.mode, bookable: s.bookable, isConsultation: s.is_consultation })),
     reviews: reviews.map((r) => ({ id: r.id, rating: r.rating, body: r.body, serviceName: r.service_name, visitDate: r.visit_date, visitConfirmed: r.visit_confirmed })),

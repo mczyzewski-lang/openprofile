@@ -191,7 +191,7 @@ describe("wyszukiwanie: prywatność i uczciwość prezentacji", () => {
     for (const q of QUERIES) {
       for (const channel of ["web", "mcp"] as const) {
         const json = JSON.stringify(await search(q, { channel }));
-        expect(json).not.toMatch(/prywatny\.openprofile\.test|demo\.openprofile\.test|klient\.openprofile\.test/);
+        expect(json).not.toMatch(/prywatny\.profile-on\.test|demo\.profile-on\.test|klient\.profile-on\.test/);
         expect(json).not.toMatch(/PRYWATNA NOTATKA/);
         expect(json).not.toMatch(/\+48 ?000/);
         expect(json).not.toMatch(/"(contact_?email|contact_?phone|email|phone|notes|password\w*|user_?id)"/i);
@@ -202,7 +202,7 @@ describe("wyszukiwanie: prywatność i uczciwość prezentacji", () => {
 
   it("profil publiczny także nie zawiera danych prywatnych", async () => {
     const json = JSON.stringify(await getPublicProfile("tomasz-wierzbicki"));
-    expect(json).not.toMatch(/prywatny\.openprofile\.test|PRYWATNA NOTATKA|\+48 ?000|contact_?email|contact_?phone/i);
+    expect(json).not.toMatch(/prywatny\.profile-on\.test|PRYWATNA NOTATKA|\+48 ?000|contact_?email|contact_?phone/i);
   });
 
   it("wyniki nie zawierają procentów ani wewnętrznego wyniku rankingu", async () => {

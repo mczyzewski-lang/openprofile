@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import "./env";
 import { DateTime } from "luxon";
 import { isDemoMode } from "../src/config";
@@ -16,9 +18,9 @@ import type { SeedExpert, SeedHours } from "./seed-types";
 
 export const DEMO_PASSWORD = "demo1234";
 export const DEMO_USERS = [
-  { email: "anna@demo.openprofile.test", name: "Anna Malinowska", role: "owner", slug: "anna-malinowska" },
-  { email: "tomasz@demo.openprofile.test", name: "Tomasz Wierzbicki", role: "owner", slug: "tomasz-wierzbicki" },
-  { email: "admin@demo.openprofile.test", name: "Administrator demo", role: "admin", slug: null },
+  { email: "anna@demo.profile-on.test", name: "Anna Malinowska", role: "owner", slug: "anna-malinowska" },
+  { email: "tomasz@demo.profile-on.test", name: "Tomasz Wierzbicki", role: "owner", slug: "tomasz-wierzbicki" },
+  { email: "admin@demo.profile-on.test", name: "Administrator demo", role: "admin", slug: null },
 ] as const;
 
 const HOURS: Record<SeedHours, [number[], number, number, "online" | "in_person" | "both"][]> = {
@@ -45,8 +47,12 @@ async function insertExpert(db: Db, x: SeedExpert, now: Date, userId: string | n
       x.city, cityNorm(x.city), x.langs ?? ["pl"], x.modes !== "in_person", x.modes !== "online", JSON.stringify({ g: x.g, seed: x.slug }), x.years,
       x.noticeHours ?? 12, x.mcp ?? true, published ? now : null]);
   const id = r.rows[0].id;
+  // Zdjęcia demonstracyjne (fikcyjne osoby, wygenerowane) — tylko jeśli pliki są w public/demo-photos.
+  if (existsSync(join(process.cwd(), "public", "demo-photos", `${x.slug}-avatar.jpg`))) {
+    await db.query(`UPDATE experts SET photo_path = $2, gallery = $3 WHERE id = $1`, [id, `/demo-photos/${x.slug}-avatar.jpg`, [1, 2, 3].map((n) => `/demo-photos/${x.slug}-${n}.jpg`)]);
+  }
   await db.query(`INSERT INTO expert_private (expert_id, contact_email, contact_phone, notes) VALUES ($1,$2,$3,$4)`,
-    [id, `${x.slug}@prywatny.openprofile.test`, "+48 000 000 000", "PRYWATNA NOTATKA DEMO — nie może pojawić się publicznie."]);
+    [id, `${x.slug}@prywatny.profile-on.test`, "+48 000 000 000", "PRYWATNA NOTATKA DEMO — nie może pojawić się publicznie."]);
   if (x.modes !== "online") await db.query(`INSERT INTO locations (expert_id, label, address, city) VALUES ($1,$2,$3,$4)`, [id, "Gabinet", x.address ?? `ul. Przykładowa 1, ${x.city}`, x.city]);
 
   for (const [i, f] of x.facts.entries()) {
@@ -92,8 +98,8 @@ async function demoBookings(db: Db, expertId: string, now: Date): Promise<void> 
     db.query(
       `INSERT INTO bookings (code, expert_id, service_id, starts_at, ends_at, block_start, block_end, mode, status, client_name, client_email, service_name, price_minor, source, idempotency_key, manage_token_hash, manage_token_expires_at, created_at)
        VALUES ($1,$2,$3,$4,$5,$4,$6,'online',$7,$8,$9,$10,$11,$12,$13,$14,$4,$15) ON CONFLICT DO NOTHING`,
-      [`OP-${sha256(key).slice(0, 6).toUpperCase()}`, expertId, svc.id, start, new Date(start.getTime() + svc.duration_min * 60_000), new Date(start.getTime() + (svc.duration_min + 10) * 60_000),
-        status, name, `${key}@klient.openprofile.test`, svc.name, svc.price_minor, source, `seed-${key}`, sha256(`seed-token-${key}`), new Date(start.getTime() - 3 * 86_400_000)]);
+      [`ON-${sha256(key).slice(0, 6).toUpperCase()}`, expertId, svc.id, start, new Date(start.getTime() + svc.duration_min * 60_000), new Date(start.getTime() + (svc.duration_min + 10) * 60_000),
+        status, name, `${key}@klient.profile-on.test`, svc.name, svc.price_minor, source, `seed-${key}`, sha256(`seed-token-${key}`), new Date(start.getTime() - 3 * 86_400_000)]);
   // Przeszłe wizyty z różnych źródeł (do statystyk panelu).
   const past = DateTime.fromJSDate(now, { zone: "Europe/Warsaw" }).startOf("day");
   await ins(past.minus({ days: 9 }).set({ hour: 10 }).toJSDate(), "completed", "catalog", "Klient demo A", "demo-a");
@@ -138,7 +144,7 @@ export async function seed(opts: { log?: (s: string) => void; now?: Date } = {})
     }
     if (x.slug === "anna-malinowska") {
       await demoBookings(db, id, now);
-      await db.query(`UPDATE expert_private SET contact_email = 'anna@demo.openprofile.test' WHERE expert_id = $1`, [id]);
+      await db.query(`UPDATE expert_private SET contact_email = 'anna@demo.profile-on.test' WHERE expert_id = $1`, [id]);
     }
   }
   log(`Seed: ${all.length} fikcyjnych ekspertów (${published} opublikowanych), ${DEMO_USERS.length} konta demo.`);

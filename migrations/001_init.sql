@@ -1,4 +1,4 @@
--- Open Profile — schemat początkowy.
+-- Profile-ON — schemat początkowy.
 -- Wymagane rozszerzenia (tworzone przez superużytkownika: docker/initdb.sql lub scripts/local-db.sh):
 -- vector, pg_trgm, btree_gist, unaccent.
 

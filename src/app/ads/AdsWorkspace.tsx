@@ -345,7 +345,7 @@ function AdPreview({ ad, preview }: { ad: AdView; preview: Preview }) {
           <div className="flex items-center gap-2 px-3 pt-2.5">
             <Avatar />
             <div className="min-w-0 leading-tight">
-              <p className="text-[12.5px] font-bold">Open Profile</p>
+              <p className="text-[12.5px] font-bold">Profile-ON</p>
               <p className="text-[11px] text-muted">Sponsorowane</p>
             </div>
           </div>
@@ -370,7 +370,7 @@ function AdPreview({ ad, preview }: { ad: AdView; preview: Preview }) {
           <div className="absolute inset-x-0 top-[14%] flex items-center gap-2 px-3.5">
             <Avatar />
             <div className="min-w-0 leading-tight">
-              <p className="text-[12.5px] font-bold">Open Profile</p>
+              <p className="text-[12.5px] font-bold">Profile-ON</p>
               <p className="text-[11px] text-muted">Sponsorowane</p>
             </div>
           </div>

@@ -13,14 +13,16 @@ const num = (k: string, d: number): number => {
 };
 
 export const brand = {
-  name: "Open Profile",
-  conceptDomain: "openprofile.com",
+  name: "Profile-ON",
+  conceptDomain: "profile-on.com",
+  /** Wybrany wariant logotypu (porównanie: /brand). */
+  logoVariant: "classic" as "classic" | "inside" | "outline" | "square",
   locale: "pl-PL",
   lang: "pl",
   currency: "PLN",
   timezone: "Europe/Warsaw",
-  colors: { bg: "#FAFAF7", surface: "#FFFFFF", text: "#172822", accent: "#12634F", soft: "#EAF4EF" },
-  supportEmail: "pomoc@openprofile.example",
+  colors: { bg: "#FAFAF7", surface: "#FFFFFF", text: "#172822", accent: "#12634F", soft: "#EAF4EF", on: "#10B981" },
+  supportEmail: "pomoc@profile-on.example",
 } as const;
 
 export function publicBaseUrl(): string {

@@ -108,7 +108,7 @@ test("pełna ścieżka: opis → wyniki → profil → rezerwacja → zarządzan
 
   await test.step("specjalista widzi rezerwację w panelu (źródło: katalog)", async () => {
     await page.goto("/logowanie?next=/panel");
-    await page.getByTestId("login-email").fill("tomasz@demo.openprofile.test");
+    await page.getByTestId("login-email").fill("tomasz@demo.profile-on.test");
     await page.getByTestId("login-password").fill(DEMO_PASSWORD);
     await page.getByTestId("login-submit").click();
     await page.waitForURL("**/panel**");
