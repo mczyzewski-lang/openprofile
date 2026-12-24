@@ -1,3 +1,5 @@
+import { SetupNotice } from "@/components/SetupNotice";
+import { isLocalBaseUrl, isShowcase } from "@/config";
 import Link from "next/link";
 import { CategoryGrid } from "@/components/CategoryGrid";
 import { Footer } from "@/components/Footer";
@@ -17,15 +19,18 @@ export default async function HomePage() {
   const h = m.home;
   const current = now();
   let soon: SearchResult[] = [];
+  let dbDown = false;
   try {
     soon = await soonestExperts(4, current);
   } catch {
     soon = []; // sekcja znika, gdy brak danych
+    dbDown = true;
   }
   return (
     <>
       <Header />
       <main id="tresc">
+        {dbDown && (isShowcase() || isLocalBaseUrl()) && <SetupNotice />}
         <section id="szukaj" className="container-page pb-10 pt-10 md:pb-14 md:pt-16">
           <div className="mx-auto max-w-[800px]">
             <p className="eyebrow">{h.eyebrow}</p>
