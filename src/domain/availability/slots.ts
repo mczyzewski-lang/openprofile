@@ -54,19 +54,27 @@ export function computeSlots(
     if (ex) windows = ex.filter((e) => !e.closed && e.startMin != null && e.endMin != null).map((e) => ({ startMin: e.startMin!, endMin: e.endMin!, mode: e.mode }));
     else windows = data.rules.filter((r) => r.weekday === day.weekday);
 
+    // Zwykły dzień: jedna konwersja strefy na dzień, a godziny to proste dodawanie minut.
+    // Dzień zmiany czasu (inne przesunięcie na początku i końcu doby) liczymy dokładnie, godzina po godzinie.
+    const dayStart = day.toMillis();
+    const plainDay = day.offset === day.plus({ days: 1 }).offset;
     for (const w of windows) {
       const modes = modesOf(w.mode).filter((m) => serviceModes.includes(m) && (!opts.mode || m === opts.mode));
       if (!modes.length) continue;
       for (let m = w.startMin; m + service.durationMin <= w.endMin; m += SLOT_STEP_MIN) {
-        const start = day.set({ hour: Math.floor(m / 60), minute: m % 60 });
-        // Godzina nieistniejąca w dniu zmiany czasu (luxon przesuwa ją do przodu) — pomijamy.
-        if (start.hour !== Math.floor(m / 60) || start.minute !== m % 60) continue;
-        const s = start.toMillis();
+        let s: number;
+        if (plainDay) s = dayStart + m * 60_000;
+        else {
+          const start = day.set({ hour: Math.floor(m / 60), minute: m % 60 });
+          // Godzina nieistniejąca w dniu zmiany czasu (luxon przesuwa ją do przodu) — pomijamy.
+          if (start.hour !== Math.floor(m / 60) || start.minute !== m % 60) continue;
+          s = start.toMillis();
+        }
         const e = s + service.durationMin * 60_000;
         if (s < earliest || s > latest) continue;
         const bs = s - data.bufferBeforeMin * 60_000;
         const be = e + data.bufferAfterMin * 60_000;
-        if (data.busy.some((b) => (b.padded ? b.start < be && b.end > bs : b.start < be && b.end > bs))) continue;
+        if (data.busy.some((b) => b.start < be && b.end > bs)) continue;
         const prev = out.get(s);
         if (prev) prev.modes = [...new Set([...prev.modes, ...modes])];
         else out.set(s, { start: new Date(s), end: new Date(e), modes });

@@ -213,6 +213,19 @@ type ServiceRow = { expert_id: string; public_id: string; name: string; duration
 const KIND_STRENGTH = { verified: 1, review: 0.85, declaration: 0.7 } as const;
 const ANCHOR: Record<string, string> = { experience: "doswiadczenie", credential: "doswiadczenie", collaboration: "wspolpraca", scope: "w-czym-pomagam", exclusion: "czego-nie-prowadze" };
 
+/** Przesunięcie strefy (min) dla danej godziny UTC — jedno wyliczenie na godzinę i strefę zamiast na każdy termin. */
+const offsetCache = new Map<string, number>();
+function localMinutes(ms: number, zone: string): number {
+  const key = `${zone}|${Math.floor(ms / 3_600_000)}`;
+  let off = offsetCache.get(key);
+  if (off === undefined) {
+    if (offsetCache.size > 20_000) offsetCache.clear();
+    off = DateTime.fromMillis(Math.floor(ms / 3_600_000) * 3_600_000, { zone }).offset;
+    offsetCache.set(key, off);
+  }
+  return Math.floor(ms / 60_000) + off;
+}
+
 type Evaluated = { result: SearchResult; score: number; firstSlot: number };
 
 function allowedModes(e: ExpertRow, criteria: Criterion[]): Mode[] {
@@ -258,17 +271,14 @@ function evaluate(
   const all = service ? slotsFor(service, modes) : [];
   const when = criteria.find((c) => c.type === "when");
   const hours = criteria.find((c) => c.type === "hours");
-  const inWhen = (s: Slot) => {
-    if (when?.type !== "when") return true;
-    const r = windowRange(when.window, now, timezone);
-    return s.start >= r.from && s.start <= r.to;
-  };
+  const whenRange = when?.type === "when" ? windowRange(when.window, now, timezone) : null;
+  const inWhen = (s: Slot) => !whenRange || (s.start >= whenRange.from && s.start <= whenRange.to);
   const inHours = (s: Slot) => {
     if (hours?.type !== "hours") return true;
-    const a = DateTime.fromJSDate(s.start, { zone: timezone });
-    const b = DateTime.fromJSDate(s.end, { zone: timezone });
-    const am = a.hour * 60 + a.minute;
-    const bm = b.hasSame(a, "day") ? b.hour * 60 + b.minute : 24 * 60;
+    const a = localMinutes(s.start.getTime(), timezone);
+    const b = localMinutes(s.end.getTime(), timezone);
+    const am = a % 1440;
+    const bm = Math.floor(a / 1440) === Math.floor(b / 1440) ? b % 1440 : 24 * 60;
     return am >= hours.fromMin && bm <= hours.toMin;
   };
   const mustSlots = all.filter((s) => (when?.strength === "must" ? inWhen(s) : true) && (hours?.strength === "must" ? inHours(s) : true));
