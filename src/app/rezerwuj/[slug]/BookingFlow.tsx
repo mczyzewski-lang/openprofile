@@ -64,7 +64,15 @@ export function BookingFlow({ expert, services }: { expert: Expert; services: Pu
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (busy) return;
-    const fail = (message: string, field?: string) => { setError({ message, field }); requestAnimationFrame(() => errRef.current?.focus()); };
+    // Błąd pola pokazujemy przy samym polu i tam przenosimy fokus; komunikat przy przycisku zostaje dla czytników i błędów ogólnych.
+    const fail = (message: string, field?: string) => {
+      setError({ message, field });
+      requestAnimationFrame(() => {
+        const el = field ? document.getElementById(`b-${field}`) : null;
+        if (el) { el.scrollIntoView({ block: "center", behavior: "smooth" }); el.focus({ preventScroll: true }); }
+        else errRef.current?.focus();
+      });
+    };
     if (!service) return fail("Wybierz usługę.");
     if (!activeMode) return fail("Wybierz formę spotkania.", "mode");
     if (!slot) return fail("Wybierz dzień i godzinę.", "slot");
@@ -129,7 +137,8 @@ export function BookingFlow({ expert, services }: { expert: Expert; services: Pu
     );
   }
 
-  const invalid = (f: string) => (error?.field === f ? { "aria-invalid": true as const } : {});
+  const invalid = (f: string) => (error?.field === f ? { "aria-invalid": true as const, "aria-describedby": `b-${f}-err` } : {});
+  const fieldError = (f: string) => (error?.field === f ? <p id={`b-${f}-err`} className="mt-1.5 text-[14px] font-semibold text-danger">{error.message}</p> : null);
   return (
     <div>
       <Link href={`/${expert.slug}`} className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-accent hover:underline"><ArrowLeft size={17} aria-hidden="true" /> Profil: {expert.name}</Link>
@@ -179,8 +188,8 @@ export function BookingFlow({ expert, services }: { expert: Expert; services: Pu
           <fieldset>
             <legend className="text-[18px] font-bold">{modes.length > 1 ? "4" : "3"}. Twoje dane</legend>
             <div className="mt-3 grid gap-4 sm:grid-cols-2">
-              <div><label className="label" htmlFor="b-name">Imię</label><input id="b-name" className="field" autoComplete="given-name" maxLength={120} value={name} onChange={(e) => setName(e.target.value)} {...invalid("name")} /></div>
-              <div><label className="label" htmlFor="b-email">E-mail</label><input id="b-email" type="email" inputMode="email" className="field" autoComplete="email" maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} {...invalid("email")} /></div>
+              <div><label className="label" htmlFor="b-name">Imię</label><input id="b-name" className="field" autoComplete="given-name" maxLength={120} value={name} onChange={(e) => setName(e.target.value)} {...invalid("name")} />{fieldError("name")}</div>
+              <div><label className="label" htmlFor="b-email">E-mail</label><input id="b-email" type="email" inputMode="email" className="field" autoComplete="email" maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} {...invalid("email")} />{fieldError("email")}</div>
               <div className="sm:col-span-2"><label className="label" htmlFor="b-note">Krótka informacja dla specjalisty <span className="font-normal text-muted">(opcjonalnie)</span></label>
                 <textarea id="b-note" className="field min-h-[88px]" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} aria-describedby="b-note-h" />
                 <p id="b-note-h" className="hint mt-1.5">Zobaczy ją tylko ten specjalista. Nie wpisuj numerów dokumentów ani danych innych osób.</p></div>
@@ -200,7 +209,7 @@ export function BookingFlow({ expert, services }: { expert: Expert; services: Pu
               <Row k="Cena" v={service ? formatPrice(service.priceMinor, service.currency) : "—"} />
             </dl>
             <label className="mt-4 flex cursor-pointer gap-3 text-[14px]">
-              <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[#12634F]" checked={accept} onChange={(e) => setAccept(e.target.checked)} data-testid="accept" {...invalid("accept")} />
+              <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[#12634F]" checked={accept} onChange={(e) => setAccept(e.target.checked)} id="b-accept" data-testid="accept" {...invalid("accept")} />
               <span>Akceptuję <Link href="/warunki" target="_blank" className="link">warunki korzystania</Link> i zasady odwołania wizyty. Moje dane otrzyma wybrany specjalista — <Link href="/prywatnosc" target="_blank" className="link">prywatność</Link>.</span>
             </label>
             <div ref={errRef} tabIndex={-1} role="alert" className={`mt-4 rounded-md bg-danger-soft p-3 text-[14.5px] font-semibold text-danger ${error ? "" : "hidden"}`} data-testid="booking-error">

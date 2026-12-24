@@ -2,6 +2,7 @@
 import { ArrowRight, Check, ChevronDown, CircleHelp, Minus, Plus, SlidersHorizontal, WifiOff, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useAutoGrow } from "@/lib/useAutoGrow";
 import { searchStore, useSearchStore } from "@/client/search-store";
 import { Portrait } from "@/components/Portrait";
 import { MatchDots } from "./MatchDots";
@@ -95,14 +96,16 @@ export function SearchView() {
   const must = criteria.filter((c) => c.strength === "must");
   const prefer = criteria.filter((c) => c.strength === "prefer");
   const blank = status === "idle" && !out;
+  const qRef = useRef<HTMLTextAreaElement>(null);
+  useAutoGrow(qRef, draft, 220);
 
   return (
     <div>
       <form onSubmit={submitQuery} role="search" aria-label="Zmień opis" className="card flex flex-col gap-2 p-2 shadow-card md:flex-row md:items-end">
         <label htmlFor="q" className="sr-only">Twój opis sytuacji</label>
-        <textarea id="q" rows={2} maxLength={2000} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Opisz swoją sytuację własnymi słowami…"
+        <textarea id="q" ref={qRef} rows={2} maxLength={2000} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Opisz swoją sytuację własnymi słowami…"
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && e.keyCode !== 229) { e.preventDefault(); (e.currentTarget.form as HTMLFormElement).requestSubmit(); } }}
-          className="min-h-[52px] w-full flex-1 resize-y rounded-md bg-transparent px-3 py-2 text-[16px] leading-relaxed focus:outline-none" />
+          className="min-h-[52px] w-full shrink-0 resize-none rounded-md md:flex-1 md:shrink bg-transparent px-3 py-2 text-[16px] leading-relaxed focus:outline-none" />
         <button type="submit" className="btn btn-primary w-full md:w-auto">Szukaj <ArrowRight size={17} aria-hidden="true" /></button>
       </form>
 
@@ -120,6 +123,8 @@ export function SearchView() {
             <h1 id="rozumiem-h" className="text-[20px] font-bold md:text-[22px]">Tak rozumiem Twoje potrzeby</h1>
             {status === "loading" && !criteria.length ? (
               <div className="mt-4 flex flex-wrap gap-2" aria-hidden="true">{[120, 160, 140, 200, 110].map((w, i) => <span key={i} className="skeleton h-10 rounded-full" style={{ width: w }} />)}</div>
+            ) : criteria.length === 0 && status !== "done" ? (
+              <p className="mt-2 text-muted">Warunki pokażemy, gdy uda się pobrać wyniki.</p>
             ) : criteria.length === 0 ? (
               <p className="mt-2 text-muted">Nie rozpoznałem konkretnych warunków — szukam po treści opisu. Możesz dodać szczegół poniżej.</p>
             ) : (

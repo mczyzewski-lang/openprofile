@@ -86,7 +86,7 @@ npm run benchmark -- --experts 10000   # test skali na osobnej bazie BENCH_DATAB
 npm run cost -- --searches 50000       # kalkulator kosztów opcjonalnego AI
 ```
 
-Pomiar lokalny przy 10 032 profilach: mediana 263 ms, p95 1,2 s na zapytanie; 20 zapytań równolegle 8,1 s łącznie. Najdroższe jest liczenie wolnych terminów dla puli kandydatów — to pierwsze miejsce do optymalizacji przed większą skalą.
+Pomiar lokalny przy 10 032 profilach: mediana 65 ms, p95 129 ms na zapytanie; 20 zapytań równolegle 1,4 s łącznie. Zapytania do bazy zajmują kilkadziesiąt milisekund; reszta to ocena puli 50–200 kandydatów (terminy, dowody, ranking).
 
 ## Ustawienia wymagające prawdziwych kluczy
 

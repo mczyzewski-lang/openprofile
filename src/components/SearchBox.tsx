@@ -1,4 +1,5 @@
 "use client";
+import { useAutoGrow } from "@/lib/useAutoGrow";
 import { ArrowRight, Mic, Square } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -28,6 +29,7 @@ export function SearchBox({ category, placeholder, examples = true }: { category
   const rec = useRef<SpeechRec | null>(null);
   const [error, setError] = useState(false);
   const ta = useRef<HTMLTextAreaElement>(null);
+  useAutoGrow(ta, text, 300);
   const id = useId();
 
   useEffect(() => {
