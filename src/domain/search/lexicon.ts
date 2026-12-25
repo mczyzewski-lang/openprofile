@@ -4,6 +4,8 @@
  * Ten sam słownik służy do interpretacji zapytań oraz do proponowania faktów z odpowiedzi eksperta.
  */
 
+import { COLLOQUIAL_TAG_PATTERNS } from "./colloquial";
+
 export type CategoryDef = {
   key: string;
   slug: string;
@@ -52,7 +54,7 @@ export const PROFESSIONS: ProfessionDef[] = [
   { key: "doradca_podatkowy", category: "podatki", name: "doradca podatkowy", plural: "Doradcy podatkowi", patterns: ["dorad\\w* podatkow\\w*", "doradztw\\w* podatkow\\w*"] },
   { key: "ksiegowy", category: "ksiegowosc", name: "księgowy", plural: "Księgowi", patterns: ["ksiegow\\w*", "biur\\w* rachunkow\\w*"] },
   { key: "dietetyk", category: "dietetyka", name: "dietetyk", plural: "Dietetycy", patterns: ["dietety\\w*"] },
-  { key: "fizjoterapeuta", category: "fizjoterapia", name: "fizjoterapeuta", plural: "Fizjoterapeuci", patterns: ["fizjoterap\\w*", "rehabilitant\\w*"] },
+  { key: "fizjoterapeuta", category: "fizjoterapia", name: "fizjoterapeuta", plural: "Fizjoterapeuci", patterns: ["fizjoterap\\w*", "rehabilitant\\w*", "\\bfizjo\\b"] },
   { key: "mediator", category: "mediacje", name: "mediator", plural: "Mediatorzy", patterns: ["mediator\\w*", "mediacj\\w*"] },
   { key: "architekt_wnetrz", category: "wnetrza", name: "architekt wnętrz", plural: "Architekci wnętrz", patterns: ["architekt\\w* wnetrz", "projektant\\w* wnetrz"] },
   { key: "doradca_kredytowy", category: "kredyty", name: "doradca kredytowy", plural: "Doradcy kredytowi", patterns: ["dorad\\w* kredytow\\w*", "ekspert\\w* kredytow\\w*", "posrednik\\w* kredytow\\w*"] },
@@ -207,6 +209,11 @@ export const TAGS: TagDef[] = [
 ];
 
 export const TAG_BY_KEY = new Map(TAGS.map((x) => [x.key, x]));
+for (const [key, patterns] of Object.entries(COLLOQUIAL_TAG_PATTERNS)) {
+  const tag = TAG_BY_KEY.get(key);
+  if (!tag) throw new Error(`colloquial.ts: nieznana cecha ${key}`);
+  tag.patterns.push(...patterns);
+}
 export const PROFESSION_BY_KEY = new Map(PROFESSIONS.map((x) => [x.key, x]));
 export const CATEGORY_BY_KEY = new Map(CATEGORIES.map((x) => [x.key, x]));
 export const CATEGORY_BY_SLUG = new Map(CATEGORIES.map((x) => [x.slug, x]));

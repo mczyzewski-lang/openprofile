@@ -1,3 +1,4 @@
+import { mailDelivers } from "@/domain/adapters/mail";
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { isDemoMode, publicBaseUrl } from "@/config";
@@ -30,6 +31,7 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
           loggedIn={!!user}
           isAdmin={user?.role === "admin"}
           demo={isDemoMode()}
+          mailOff={!isDemoMode() && !mailDelivers()}
           baseUrl={publicBaseUrl()}
           utm={utm}
           emailStatus={email === "potwierdzony" ? "ok" : email === "blad" ? "error" : null}

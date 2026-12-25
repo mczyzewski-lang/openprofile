@@ -24,7 +24,7 @@ function Toggle({ id, testid, checked, onChange, disabled, title, children }: {
   );
 }
 
-export function StepPublish({ expert, demo, baseUrl, refresh, goTo, checklist }: StepProps & { checklist: Checklist }) {
+export function StepPublish({ expert, demo, mailOff = false, baseUrl, refresh, goTo, checklist }: StepProps & { checklist: Checklist }) {
   const [view, setView] = useState<"phone" | "desktop">("phone");
   const [frameKey, setFrameKey] = useState(0);
   const [busy, setBusy] = useState<string | null>(null);
@@ -109,7 +109,11 @@ export function StepPublish({ expert, demo, baseUrl, refresh, goTo, checklist }:
           {!expert.emailVerified && (
             <section aria-labelledby="mail-h" className="mt-8 rounded-[18px] border border-line-strong p-5">
               <h2 id="mail-h" className="text-[17px] font-bold">Potwierdź adres e-mail</h2>
-              <p className="mt-1.5 text-[14.5px] text-muted">Wysłaliśmy link na <span className="break-all font-semibold text-ink">{expert.contactEmail ?? "Twój adres"}</span>. Kliknij go, aby móc opublikować profil. Link jest ważny 48 godzin.</p>
+              {mailOff ? (
+                <p data-testid="wizard-mail-off" className="mt-1.5 rounded-[14px] bg-warn-soft px-4 py-3 text-[14.5px] text-warn">Ta wersja serwisu nie wysyła jeszcze wiadomości e-mail, więc nie da się tu potwierdzić adresu ani opublikować profilu. Szkic jest zapisany — możesz dokończyć wszystkie kroki i obejrzeć podgląd obok.</p>
+              ) : (
+                <p className="mt-1.5 text-[14.5px] text-muted">Wysłaliśmy link na <span className="break-all font-semibold text-ink">{expert.contactEmail ?? "Twój adres"}</span>. Kliknij go, aby móc opublikować profil. Link jest ważny 48 godzin.</p>
+              )}
               <div className="mt-4 flex flex-wrap gap-2.5">
                 {demo && <a data-testid="wizard-open-mailbox" className="btn btn-secondary" href="/demo/skrzynka" target="_blank" rel="noopener">Otwórz lokalną skrzynkę<span className="sr-only"> (nowa karta)</span></a>}
                 <button type="button" data-testid="wizard-recheck" className="btn btn-secondary" disabled={busy !== null} onClick={() => void run("recheck", async () => undefined, "Sprawdzono stan potwierdzenia.")}>{busy === "recheck" ? "Sprawdzam…" : "Sprawdź ponownie"}</button>

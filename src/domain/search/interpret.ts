@@ -3,6 +3,7 @@ import {
   CATEGORY_BY_KEY, CITIES, CITY_BY_NORM, LANGUAGES, LANGUAGE_BY_CODE, PROFESSIONS, PROFESSION_BY_KEY,
   PROFESSION_GROUPS, TAGS, TAG_BY_KEY, cityNorm,
 } from "./lexicon";
+import { PROFESSION_HINTS, PROFESSION_STEMS } from "./colloquial";
 import { normalize } from "./text";
 import type { CriteriaContract, Criterion, CriterionView, Interpretation, LocationOption, Question, Strength, WhenWindow } from "./types";
 
@@ -17,6 +18,31 @@ const SCOPED = new Set([
 const PREFER_RE = /\b(najlepiej|mile widzian\w*|chetnie|dobrze by(loby)? bylo|dobrze,? (gdyby|jesli)|fajnie,? (gdyby|jesli|by bylo)|w miare mozliwosci|prefer\w*|optymalnie|idealnie|jesli (to )?mozliwe|plusem bedzie|dodatkowym atutem|atutem)\b/g;
 const MUST_RE = /\b(musz\w*|musi|koniecznie|konieczn\w*|tylko|wylacznie|obowiazkowo|wymaga\w*|zalezy mi|niezbedn\w*|potrzebuj\w*|potrzebn\w*)\b/g;
 const ABBR = new Set(["o", "sp", "np", "ds", "ul", "tzw", "in", "nr", "zl", "tys", "mln", "godz", "ok", "m", "z"]);
+
+/** Czy słowa różnią się najwyżej jedną pomyłką (zamiana, brak, nadmiar litery albo przestawienie sąsiednich). */
+function nearlyEqual(a: string, b: string): boolean {
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  const ra = a.slice(i), rb = b.slice(i);
+  if (ra.length === rb.length) return ra.slice(1) === rb.slice(1) || (ra.length > 1 && ra[0] === rb[1] && ra[1] === rb[0] && ra.slice(2) === rb.slice(2));
+  return ra.length > rb.length ? ra.slice(1) === rb : rb.slice(1) === ra;
+}
+
+/** Poprawia pojedynczą literówkę w nazwie zawodu („psyholog”, „adwkoat”, „fizjoterapeta”). Inne słowa zostają bez zmian. */
+export function fixProfessionTypos(text: string): string {
+  return text.replace(/[a-z]{6,}/g, (word) => {
+    if (PROFESSION_STEMS.some((stem) => word.startsWith(stem))) return word;
+    for (const stem of PROFESSION_STEMS) {
+      for (const len of [stem.length, stem.length - 1, stem.length + 1]) {
+        if (len < 6 || len > word.length) continue;
+        if (nearlyEqual(word.slice(0, len), stem)) return stem + word.slice(len);
+      }
+    }
+    return word;
+  });
+}
 
 type Span = { start: number; end: number };
 type Marker = Span & { strength: Strength };
@@ -44,7 +70,7 @@ class Ctx {
   private markers: Marker[] = [];
 
   constructor(raw: string) {
-    this.text = normalize(raw.slice(0, 2000).replace(/\r/g, "").replace(/\n+/g, ". "));
+    this.text = fixProfessionTypos(normalize(raw.slice(0, 2000).replace(/\r/g, "").replace(/\n+/g, ". ")).replace(/\bon[- ]line\b/g, "online"));
     this.masked = this.text;
     this.bounds = sentenceBounds(this.text);
     for (const [re, strength] of [[PREFER_RE, "prefer"], [MUST_RE, "must"]] as const) {
@@ -145,6 +171,9 @@ function parsePrice(ctx: Ctx): { maxPLN: number; span: Span } | null {
     new RegExp(`\\b(?:do|max\\.?|maks\\.?|maksymalnie|maksymaln\\w+|najwyzej|nie wiecej niz|nie drozej niz|ponizej|budzet\\w*(?: to| do| okolo)?|w cenie do|cena do)\\s+${amount}`),
     new RegExp(`\\b(?:od\\s+)?\\d{2,4}\\s*(?:-|do)\\s*${amount}`),
   ];
+  // „max 200”, „budżet 300” — bez waluty, ale tylko po słowie jednoznacznie mówiącym o limicie.
+  const bare = /\b(?:max\.?|maks\.?|maksymalnie|najwyzej|budzet\w*(?: to| do| okolo)?|nie wiecej niz)\s+(\d{2,4})(?!\s*(?:%|lat|dni|min|godz|m2|km|kg|tys|k\b|zl|pln|:|\d))/.exec(ctx.masked);
+  if (bare && +bare[1] >= 50) return { maxPLN: +bare[1], span: { start: bare.index, end: bare.index + bare[0].length } };
   for (const re of res) {
     const m = re.exec(ctx.masked);
     if (!m) continue;
@@ -162,7 +191,9 @@ function parseWhen(ctx: Ctx): { window: WhenWindow; span: Span; urgency?: boolea
   const tries: [RegExp, (m: RegExpExecArray) => WhenWindow, boolean?][] = [
     [/\b(dzis|dzisiaj|jeszcze dzis)\b/, () => ({ kind: "today" })],
     [/\b(jutro|na jutro)\b/, () => ({ kind: "tomorrow" })],
-    [/\b(w|na) (tym|biezacym) tygodniu\b/, () => ({ kind: "this_week" })],
+    [/\b(w|na) (tym|biezacym) tyg(odniu|\.)?(?![a-z])/, () => ({ kind: "this_week" })],
+    [/\b(w|na) (ten |najblizszy )?weekend\w*/, () => ({ kind: "days", days: 7 })],
+    [/\bpojutrze\b/, () => ({ kind: "days", days: 3 })],
     [/\bdo konca tygodnia\b/, () => ({ kind: "this_week" })],
     [/\bw (przyszlym|nastepnym) tygodniu\b/, () => ({ kind: "next_week" })],
     [/\bw ciagu (\d{1,2}) dni\b/, (m) => ({ kind: "days", days: Math.min(60, Math.max(1, +m[1])) })],
@@ -281,6 +312,8 @@ export function interpretQuery(raw: string, explicit: ExplicitFilters = {}): Int
     if (spans.every((s) => ctx.negatedAt(s.start))) profsExcluded.add(p.key);
     else profs.add(p.key);
   }
+  // „prawnika, nie adwokata”: zawód wykluczony wprost odpada z grupy ogólnej, o ile coś zostaje.
+  for (const p of profsExcluded) if (profs.size > 1) profs.delete(p);
   if (profs.has("fizjoterapeuta")) profs.delete("psychoterapeuta");
   if (profs.has("mediator") && profs.size > 1 && profsExcluded.size === 0) {
     // „mediacja” wspomniana obok innego zawodu nie zmienia szukanego zawodu.
@@ -288,6 +321,14 @@ export function interpretQuery(raw: string, explicit: ExplicitFilters = {}): Int
   }
   if (profs.has("psycholog") && profs.has("behawiorysta")) profs.delete("psycholog");
   for (const p of explicit.professions ?? []) if (PROFESSION_BY_KEY.has(p)) profs.add(p);
+  let profInferred = false;
+  // Zawód nie padł wprost: wnioskujemy branżę z opisu problemu (pierwsza pasująca podpowiedź).
+  if (!profs.size && !explicit.category) {
+    // Przeczenie w opisie problemu („nie płaci alimentów”) nie odwraca znaczenia, więc go tu nie badamy.
+    const hint = PROFESSION_HINTS.find((h) => ctx.find(h.patterns).length > 0);
+    if (hint) hint.professions.filter((p) => !profsExcluded.has(p)).forEach((p) => profs.add(p));
+    profInferred = profs.size > 0;
+  }
   if (profs.size) criteria.unshift({ id: "profession", type: "profession", anyOf: [...profs], strength: "must" });
 
   // 6. Pozostałe cechy — ograniczone do branży wskazanej przez zawód lub dominującej w opisie.
@@ -309,6 +350,7 @@ export function interpretQuery(raw: string, explicit: ExplicitFilters = {}): Int
     hits = hits.filter((h) => TAG_BY_KEY.get(h.key)!.area === best);
   }
   hits.sort((a, b) => a.span.start - b.span.start);
+  const softTags = profInferred && new Set(hits.filter((h) => !ctx.negatedAt(h.span.start)).map((h) => h.key)).size >= 2;
   const used = new Set<string>();
   for (let i = 0; i < hits.length; i++) {
     const h = hits[i];
@@ -327,7 +369,9 @@ export function interpretQuery(raw: string, explicit: ExplicitFilters = {}): Int
     }
     criteria.push({
       id: `tag:${anyOf.join("|")}`, type: "tag", anyOf,
-      strength: negated ? "must" : ctx.strengthAt(h.span.start) ?? "must",
+      // Opis objawów bez nazwy zawodu („wypaliłem się, nie mogę spać”): kilka rozpoznanych cech to wskazówki, nie twarde warunki —
+      // inaczej wymagalibyśmy osoby deklarującej wszystkie naraz. Jedna cecha albo wyraźne „muszę/koniecznie” zostają konieczne.
+      strength: negated ? "must" : ctx.strengthAt(h.span.start) ?? (softTags ? "prefer" : "must"),
       ...(negated ? { negated: true } : {}),
     });
   }

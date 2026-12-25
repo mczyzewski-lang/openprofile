@@ -15,6 +15,8 @@ export type Utm = { source?: string; medium?: string; campaign?: string; content
 export type StepProps = {
   expert: OwnExpert;
   demo: boolean;
+  /** Poczta nie jest podłączona i nie ma lokalnej skrzynki — potwierdzenie adresu jest niemożliwe. */
+  mailOff?: boolean;
   baseUrl: string;
   /** Zapis danych kroku razem ze stanem kreatora; po sukcesie przejście do `nextStep`. */
   saveStep: (patch: Record<string, unknown>, nextStep: number, onboarding?: Record<string, unknown>) => Promise<void>;
@@ -30,8 +32,8 @@ function resumeStep(e: OwnExpert): number {
   return Number.isInteger(s) && s >= 1 && s <= 4 ? s : 1;
 }
 
-export function Wizard({ loggedIn, isAdmin, demo, baseUrl, utm, emailStatus }: {
-  loggedIn: boolean; isAdmin: boolean; demo: boolean; baseUrl: string; utm: Utm; emailStatus: "ok" | "error" | null;
+export function Wizard({ loggedIn, isAdmin, demo, mailOff = false, baseUrl, utm, emailStatus }: {
+  loggedIn: boolean; isAdmin: boolean; demo: boolean; mailOff?: boolean; baseUrl: string; utm: Utm; emailStatus: "ok" | "error" | null;
 }) {
   const [authed, setAuthed] = useState(loggedIn);
   const [me, setMe] = useState<Me | null>(null);
@@ -170,7 +172,7 @@ export function Wizard({ loggedIn, isAdmin, demo, baseUrl, utm, emailStatus }: {
         {step === 0 && <StepAccount utm={utm} onDone={() => { setStep(-1); setAuthed(true); }} />}
 
         {expert && step >= 1 && (() => {
-          const p: StepProps = { expert, demo, baseUrl, saveStep, refresh, goTo };
+          const p: StepProps = { expert, demo, mailOff, baseUrl, saveStep, refresh, goTo };
           switch (step) {
             case 1: return <StepBasics key="1" {...p} />;
             case 2: return <StepInterview key="2" {...p} />;

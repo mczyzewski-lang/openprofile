@@ -23,8 +23,8 @@ Nigdy `DROP SCHEMA` (usuwa rozszerzenia) — do czyszczenia służy `npx tsx scr
 
 ## Kolejka pomysłów (od najważniejszych)
 1. Przegląd UX ścieżki klienta, część 2: klawiatura i czytnik ekranu (kolejność fokusu, komunikaty na żywo), stany puste, widok 360 i 768 px, strona zarządzania rezerwacją.
-2. Ścieżka specjalisty na hostingu: bez poczty nowa osoba nie potwierdzi e-maila i nie opublikuje profilu — potrzebny adapter poczty albo jasny komunikat w kreatorze.
-3. Jakość interpretacji: więcej sformułowań potocznych, literówki, kolejne branże; testy na 50+ przykładowych opisach.
+2. Ścieżka specjalisty na hostingu: kreator mówi już wprost, że bez poczty nie da się potwierdzić adresu; do zrobienia prawdziwy adapter poczty (SMTP/API) — wymaga decyzji i danych właściciela.
+3. Interpretacja, ciąg dalszy: dopisywać opisy do `tests/fixtures/colloquial.ts` (dziś 62), brakujące cechy w danych (prawo spadkowe, koty), literówki poza nazwami zawodów, miasta w odmianie.
 4. Profil: opinie po wizycie (formularz z linku), zgłaszanie błędu w profilu z prawdziwym formularzem.
 5. Panel: stan kalendarza Google, zapamiętanie zgłoszenia Pro, czyszczenie danych kontaktowych.
 6. Dopracowanie wizualne: strona kategorii, strona 404, puste stany, spójność odstępów; wybór wariantu logo po decyzji właściciela (/brand).
@@ -39,3 +39,11 @@ Po każdej sesji dopisz poniżej datę i 3–6 punktów: co zrobiono, wyniki tes
 - UX klienta (telefon 390 px, pełna ścieżka do rezerwacji i jej zarządzania): pole opisu rośnie z treścią (na wynikach ucinało 3. wiersz); błąd formularza rezerwacji pokazuje się przy polu i tam trafia fokus; przy nieudanym wyszukiwaniu nie twierdzimy już „nie rozpoznałem warunków”.
 - Kontrole: lint 0 błędów, typy OK, vitest 177/177, Playwright 32 zaliczone / 2 pominięte, build OK.
 - Dalej: punkty 1–3 kolejki; nie sprawdzono klawiatury/czytnika ani widoków 360 i 768 px po dzisiejszych zmianach formularza.
+
+### 2026-12-25 (dzień 2)
+- Poza kolejką (prośby właściciela w ciągu dnia): Railway — instrukcja podłączenia bazy i szczegóły błędu widoczne na stronie (najpewniej brak `DATABASE_URL`; nadal niepotwierdzone); sekcja „Co jest bezpłatne — na zawsze” na /dla-profesjonalistow (treść obietnic do potwierdzenia przez właściciela).
+- Interpretacja potoczna: nowy moduł `src/domain/search/colloquial.ts` — dodatkowe wzorce cech, wnioskowanie branży z opisu problemu, gdy zawód nie pada (`PROFESSION_HINTS`, pierwsze trafienie wygrywa), poprawianie jednej literówki w nazwie zawodu, „on-line”, „max 200” bez waluty, „w weekend”, „w tym tyg”, „prawnika, nie adwokata”.
+- Kilka objawów bez nazwy zawodu = wskazówki („mile widziane”), nie twarde warunki; jedna cecha albo nazwany zawód — nadal konieczne.
+- Pomiar na 62 opisach (`tests/fixtures/colloquial.ts`): właściwa branża na 1. miejscu 30 → 49; pozostałe 13 to brak takiej osoby w danych pokazowych (zero wyników jest poprawne). Testy: jednostkowy na rozpoznanie każdego opisu + integracyjny „pierwsze 3 wyniki z oczekiwanej branży”.
+- Kreator: gdy poczta nie jest podłączona (hosting), krok publikacji mówi to wprost zamiast „wysłaliśmy link”.
+- Kontrole: patrz commit; dalej punkty 1 i 3 kolejki.

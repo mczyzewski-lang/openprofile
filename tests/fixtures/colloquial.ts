@@ -1,0 +1,76 @@
+/** Potoczne opisy potrzeb (bez danych osobowych) z oczekiwanym rozpoznaniem. Zestaw rośnie razem ze słownikiem. */
+/** prof — zawody, z których muszą pochodzić pierwsze wyniki (albo które rozpoznano wprost). */
+export type Expect = { q: string; prof?: string[]; tags?: string[]; city?: string; online?: boolean; maxPLN?: number; when?: boolean; hours?: boolean; lang?: string };
+
+export const COLLOQUIAL: Expect[] = [
+  // Prawo
+  { q: "wspólnik mnie okrada, co robić", prof: ["adwokat", "radca_prawny"], tags: ["spory_wspolnikow"] },
+  { q: "szef zwolnił mnie z dnia na dzień, chcę walczyć", prof: ["adwokat", "radca_prawny"], tags: ["prawo_pracy"] },
+  { q: "biorę rozwód i nie wiem od czego zacząć", prof: ["adwokat", "radca_prawny"], tags: ["prawo_rodzinne"] },
+  { q: "były mąż nie płaci alimentów", prof: ["adwokat", "radca_prawny"], tags: ["prawo_rodzinne"] },
+  { q: "klient nie zapłacił mi faktury na 20 tysięcy", prof: ["adwokat", "radca_prawny"], tags: ["windykacja"] },
+  { q: "deweloper spóźnia się z oddaniem mieszkania", prof: ["adwokat", "radca_prawny"], tags: ["prawo_nieruchomosci"] },
+  { q: "dostałem wezwanie na policję jako podejrzany", prof: ["adwokat", "radca_prawny"], tags: ["prawo_karne"] },
+  { q: "ktoś podrobił moje logo", prof: ["adwokat", "radca_prawny"], tags: ["wlasnosc_intelektualna"] },
+  { q: "prawnik do przejrzenia umowy B2B, online, do 400 zł", prof: ["adwokat", "radca_prawny"], tags: ["umowy_handlowe"], online: true, maxPLN: 400 },
+  { q: "adwokat Wrocław sprawy karne", prof: ["adwokat"], tags: ["prawo_karne"], city: "wroclaw" },
+  { q: "potrzebuje prawnika od spadku po babci", prof: ["adwokat", "radca_prawny"] },
+  { q: "mecenas od mobbingu w Gdańsku", prof: ["adwokat", "radca_prawny"], tags: ["prawo_pracy"], city: "gdansk" },
+  // Psychologia
+  { q: "nie daję rady, ciągle jestem zmęczona i nic mnie nie cieszy", prof: ["psycholog", "psychoterapeuta"] },
+  { q: "mam ataki paniki w pracy", prof: ["psycholog", "psychoterapeuta"], tags: ["lek_i_stres"] },
+  { q: "chyba mam adhd, gdzie się zdiagnozować", prof: ["psycholog", "psychoterapeuta"], tags: ["adhd_doroslych"] },
+  { q: "psycholożka dla nastolatka, Kraków", prof: ["psycholog"], tags: ["dzieci_i_mlodziez"], city: "krakow" },
+  { q: "terapia par, kłócimy się codziennie", prof: ["psycholog", "psychoterapeuta"], tags: ["terapia_par"] },
+  { q: "wypaliłem się w korpo", prof: ["psycholog", "psychoterapeuta"], tags: ["wypalenie_zawodowe"] },
+  { q: "psychoterapeuta po angielsku online wieczorem", prof: ["psychoterapeuta"], online: true, hours: true, lang: "en" },
+  { q: "nie mogę spać od miesięcy, stres mnie zjada", prof: ["psycholog", "psychoterapeuta"], tags: ["lek_i_stres"] },
+  { q: "syn nie chce chodzić do szkoły, boi się", prof: ["psycholog", "psychoterapeuta"], tags: ["dzieci_i_mlodziez"] },
+  { q: "terapeuta od depresji, tanio, max 200", prof: ["psychoterapeuta"], tags: ["depresja"], maxPLN: 200 },
+  // Podatki i księgowość
+  { q: "wyjeżdżam do Hiszpanii na stałe, co z podatkami", prof: ["doradca_podatkowy"], tags: ["zmiana_rezydencji_podatkowej"] },
+  { q: "dostałem pismo z urzędu skarbowego, kontrola", prof: ["doradca_podatkowy"], tags: ["kontrola_podatkowa"] },
+  { q: "sprzedaję mieszkanie, ile podatku zapłacę", prof: ["doradca_podatkowy"] },
+  { q: "zakładam jdg, potrzebuję księgowej", prof: ["ksiegowy"], tags: ["ksiegowosc_jdg"] },
+  { q: "ksiegowa dla spolki z oo, Warszawa", prof: ["ksiegowy"], tags: ["ksiegowosc_spolek"], city: "warszawa" },
+  { q: "ryczałt czy liniowy, kto mi policzy", prof: ["doradca_podatkowy", "ksiegowy"] },
+  { q: "biuro rachunkowe online tanie", prof: ["ksiegowy"], online: true },
+  { q: "zarabiam na kryptowalutach i nie wiem jak rozliczyć", prof: ["doradca_podatkowy"], tags: ["kryptowaluty"] },
+  // Zdrowie i ruch
+  { q: "boli mnie kręgosłup od siedzenia przy biurku", prof: ["fizjoterapeuta"], tags: ["bol_kregoslupa"] },
+  { q: "rehabilitacja po zerwaniu więzadła w kolanie", prof: ["fizjoterapeuta"], tags: ["rehabilitacja_pooperacyjna"] },
+  { q: "fizjo dla biegacza, Poznań, w weekend", prof: ["fizjoterapeuta"], tags: ["fizjoterapia_sportowa"], city: "poznan", when: true },
+  { q: "chcę schudnąć 10 kilo bez głodówki", prof: ["dietetyk"], tags: ["redukcja_masy"] },
+  { q: "dieta przy insulinooporności", prof: ["dietetyk"], tags: ["dietetyka_kliniczna"] },
+  { q: "dietetyczka dla dziecka z alergią", prof: ["dietetyk"] },
+  { q: "trener do przygotowania do maratonu", prof: ["trener_personalny"], tags: ["trening_biegowy"] },
+  { q: "chcę zacząć ćwiczyć po ciąży", prof: ["trener_personalny", "fizjoterapeuta"] },
+  { q: "dziecko ma 3 lata i jeszcze nie mówi", prof: ["logopeda"], tags: ["opoznienie_mowy"] },
+  { q: "logopeda od jąkania u dorosłych", prof: ["logopeda"], tags: ["jakanie"] },
+  // Finanse, dom
+  { q: "kredyt na mieszkanie, pierwszy raz, nie ogarniam", prof: ["doradca_kredytowy"], tags: ["kredyt_hipoteczny"] },
+  { q: "chcę przenieść kredyt do innego banku", prof: ["doradca_kredytowy"] },
+  { q: "urządzam małe mieszkanie 40 m2, potrzebuję projektu", prof: ["architekt_wnetrz"] },
+  { q: "projektantka wnętrz do remontu kuchni, Łódź", prof: ["architekt_wnetrz"], city: "lodz" },
+  { q: "ile jest warte moje mieszkanie, potrzebuję wyceny", prof: ["rzeczoznawca"] },
+  // Biznes, marketing, IT, kariera
+  { q: "firma przestała rosnąć, potrzebuję kogoś kto spojrzy z boku", prof: ["konsultant_biznesowy"] },
+  { q: "chcę automatyzować faktury w firmie", prof: ["konsultant_it"], tags: ["automatyzacje"] },
+  { q: "reklamy na facebooku nie działają", prof: ["specjalista_marketingu"] },
+  { q: "nie wiem co dalej z karierą, chcę zmienić branżę", prof: ["doradca_zawodowy", "coach"] },
+  { q: "pomoc w napisaniu CV i przygotowaniu do rozmowy", prof: ["doradca_zawodowy", "coach"] },
+  { q: "coach dla menedżera, po angielsku", prof: ["coach"], lang: "en" },
+  // Inne
+  { q: "korepetycje z matmy przed maturą", prof: ["korepetytor"] },
+  { q: "pies gryzie i szczeka na gości", prof: ["behawiorysta"] },
+  { q: "kot sika poza kuwetą", prof: ["behawiorysta"] },
+  { q: "dzielimy firmę po kłótni, chcemy się dogadać bez sądu", prof: ["mediator"] },
+  { q: "mediacje rozwodowe Warszawa", prof: ["mediator"], city: "warszawa" },
+  // Literówki i brak polskich znaków
+  { q: "psyholog online jutro", prof: ["psycholog"], online: true, when: true },
+  { q: "adwkoat od rozwodow krakow", prof: ["adwokat"], tags: ["prawo_rodzinne"], city: "krakow" },
+  { q: "fizjoterapeta wroclaw kregoslup", prof: ["fizjoterapeuta"], city: "wroclaw" },
+  { q: "doradca podatkowy on-line do 300zl", prof: ["doradca_podatkowy"], online: true, maxPLN: 300 },
+  { q: "ksiegowa zdalnie, w tym tyg", prof: ["ksiegowy"], online: true, when: true },
+  { q: "dietetyk po 18, max 150 zł", prof: ["dietetyk"], hours: true, maxPLN: 150 },
+];

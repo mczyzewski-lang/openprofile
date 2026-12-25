@@ -22,3 +22,6 @@ export function mailer(): MailAdapter {
   // Miejsce na adapter SMTP/API. Bez konfiguracji zawsze lokalna skrzynka — uczciwie oznaczona w interfejsie.
   return localMail;
 }
+
+/** Czy wiadomości faktycznie trafiają do adresatów. Dziś istnieje tylko adapter lokalny (skrzynka podglądowa). */
+export const mailDelivers = (): boolean => mailer() !== localMail;

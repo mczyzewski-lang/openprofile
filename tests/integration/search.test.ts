@@ -269,3 +269,21 @@ describe("wyszukiwanie: treść opinii to dane niezaufane", () => {
     expect(doc.rows[0].lexemes).not.toMatch(/injection|instructions/i);
   });
 });
+
+describe("język potoczny — kogo faktycznie pokazujemy", () => {
+  it("pierwsza osoba jest z oczekiwanej branży wszędzie tam, gdzie są wyniki", async () => {
+    const { COLLOQUIAL } = await import("../fixtures/colloquial");
+    const wrong: string[] = [];
+    let withResults = 0;
+    for (const e of COLLOQUIAL) {
+      if (!e.prof) continue;
+      const out = await searchExperts({ query: e.q, internal: true, limit: 3 });
+      if (!out.results.length) continue;
+      withResults++;
+      for (const r of out.results) if (!e.prof.includes(r.professionKey ?? "")) wrong.push(`${e.q} → ${r.professionKey}`);
+    }
+    expect(wrong).toEqual([]);
+    // Większość potocznych opisów ma w danych pokazowych kogoś do pokazania.
+    expect(withResults).toBeGreaterThanOrEqual(40);
+  });
+});
