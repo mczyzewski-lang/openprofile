@@ -48,8 +48,26 @@ async function loadSearchExample(): Promise<SearchResult | null> {
   }
 }
 
+const FREE_FOREVER: { what: string; gain: string }[] = [
+  { what: "Profil pod własnym adresem", gain: "Jeden link do stopki maila, wizytówki i mediów społecznościowych — z opisem, zdjęciem, zakresem pomocy i cennikiem." },
+  { what: "Kalendarz i rezerwacje online bez limitu", gain: "Klienci sami wybierają wolny termin o każdej porze. Mniej telefonów i ustalania godzin w wiadomościach." },
+  { what: "Potwierdzenia, zmiana i odwołanie terminu", gain: "Klient dostaje potwierdzenie z wpisem do kalendarza i sam przesuwa lub odwołuje wizytę — Ty widzisz to w panelu." },
+  { what: "Udział w wyszukiwarce Profile-ON", gain: "Pojawiasz się tam, gdzie Twój profil odpowiada na sytuację opisaną przez klienta. Kolejności nie da się kupić." },
+  { what: "Widoczność dla asystentów AI", gain: "Jednym przełącznikiem udostępniasz publiczny profil aplikacjom AI, które mają podłączony Profile-ON." },
+  { what: "Opinie po odbytych wizytach", gain: "Oceny pochodzą wyłącznie od osób, które faktycznie były na spotkaniu — budują zaufanie kolejnych klientów." },
+  { what: "Sprawdzenie uprawnień zawodowych", gain: "W zawodach regulowanych potwierdzamy wpis na listę i pokazujemy to w profilu." },
+  { what: "Panel z rezerwacjami i ustawieniami widoczności", gain: "W jednym miejscu: terminy, usługi, godziny pracy oraz to, kto może zobaczyć Twój profil." },
+  { what: "Wycofanie profilu w każdej chwili", gain: "Jedno kliknięcie i profil znika z wyszukiwania, z publicznego adresu i z danych dla aplikacji AI." },
+];
+const NEVER_PAID = [
+  "Prowizja od rezerwacji ani od wizyty",
+  "Opłata za kontakt z klientem („za lead”)",
+  "Opłata za wyższe miejsce w wynikach — nie sprzedajemy pozycji",
+  "Opłata za założenie, prowadzenie i usunięcie profilu",
+];
+
 const FAQ: { q: string; a: string }[] = [
-  { q: "Ile to kosztuje?", a: "Plan Free jest bezpłatny: profil, podstawowy kalendarz, rezerwacje, opinie i udział w wyszukiwaniu. Nie pobieramy prowizji od rezerwacji. Plan Pro jest w przygotowaniu — jego zakres i cenę ogłosimy, zanim go uruchomimy." },
+  { q: "Ile to kosztuje?", a: "Plan Free jest bezpłatny na zawsze: profil, kalendarz, rezerwacje bez limitu, opinie, udział w wyszukiwaniu i widoczność dla asystentów AI. Nie pobieramy prowizji od rezerwacji ani opłat za klienta. Plan Pro jest w przygotowaniu — będzie dodatkiem; niczego z planu Free do niego nie przeniesiemy." },
   { q: "Czy muszę prowadzić kalendarz?", a: "Nie. Możesz opublikować profil bez rezerwacji — będzie widoczny i udostępnialny, ale klienci nie zobaczą wolnych terminów ani przycisku rezerwacji. Godziny dostępności dodasz w panelu, kiedy zechcesz." },
   { q: "Jak wygląda weryfikacja?", a: "W zawodach regulowanych (m.in. prawnicy, doradcy podatkowi, fizjoterapeuci) sprawdzamy uprawnienia przed publikacją profilu. Fakty, które sam wpisujesz, pokazujemy jako Twoją deklarację — nigdy jako coś, co potwierdziliśmy." },
   { q: "Czy mogę wycofać profil?", a: "Tak, w każdej chwili, w panelu. Wycofany profil od razu znika z wyszukiwania, z publicznego adresu i z danych udostępnianych aplikacjom AI." },
@@ -222,6 +240,53 @@ export default async function ForProfessionalsPage({ searchParams }: { searchPar
           </div>
         </section>
 
+        {/* ── Bezpłatne na zawsze */}
+        <section aria-labelledby="free-h" className="container-page pt-16 md:pt-28">
+          <div className="max-w-[720px]">
+            <p className="eyebrow">0 zł, bez gwiazdek</p>
+            <h2 id="free-h" className="mt-2 text-[26px] font-bold md:text-[34px]">Co w Profile-ON jest bezpłatne — na zawsze</h2>
+            <p className="mt-3 text-[17px] text-muted">Dodajesz profil i od razu korzystasz ze wszystkiego poniżej. Bez okresu próbnego, bez karty, bez limitu rezerwacji.</p>
+          </div>
+          <div className="card mt-7 overflow-hidden" data-testid="free-forever">
+            <table className="w-full border-collapse text-left">
+              <caption className="sr-only">Funkcje bezpłatne na zawsze i co dzięki nim zyskujesz</caption>
+              <thead className="hidden bg-soft text-[13px] font-bold uppercase tracking-[0.06em] text-accent-strong md:table-header-group">
+                <tr><th scope="col" className="px-6 py-3.5">Co dostajesz</th><th scope="col" className="px-6 py-3.5">Co zyskujesz</th><th scope="col" className="px-6 py-3.5 text-right">Cena</th></tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {FREE_FOREVER.map((r) => (
+                  <tr key={r.what} className="block px-5 py-4 md:table-row md:p-0">
+                    <th scope="row" className="block text-[16.5px] font-bold md:table-cell md:w-[34%] md:px-6 md:py-4 md:align-top">{r.what}</th>
+                    <td className="mt-1 block text-[15px] text-muted md:mt-0 md:table-cell md:px-6 md:py-4 md:align-top">{r.gain}</td>
+                    <td className="mt-2 block md:mt-0 md:table-cell md:w-[150px] md:px-6 md:py-4 md:text-right md:align-top">
+                      <span className="inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#ECFDF5] px-3 text-[14px] font-bold text-[#047857]">
+                        <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                        0 zł zawsze
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="mt-6 rounded-[18px] bg-[#14211C] p-6 text-white md:p-8">
+            <h3 className="text-[20px] font-bold md:text-[22px]">Za to nie zapłacisz nigdy</h3>
+            <ul className="mt-4 grid gap-x-8 gap-y-3 text-[15.5px] md:grid-cols-2">
+              {NEVER_PAID.map((t) => (
+                <li key={t} className="flex items-start gap-2.5">
+                  <svg aria-hidden="true" viewBox="0 0 20 20" className="mt-[3px] h-[18px] w-[18px] flex-none text-[#34D399]"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
+                  <span className="text-white/90">{t}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <Link href={joinHref} className="inline-flex h-12 items-center rounded-full bg-[#10B981] px-6 text-[16px] font-bold text-[#06281E] hover:bg-[#34D399]">Włącz bezpłatny profil</Link>
+              <p className="text-[13.5px] text-white/60">Liczby klientów nie obiecujemy — obiecujemy, że za powyższe nie wystawimy rachunku.</p>
+            </div>
+          </div>
+        </section>
+
         {/* ── (d) Free i Pro */}
         <section aria-labelledby="plans-h" className="container-page pt-16 md:pt-28">
           <h2 id="plans-h" className="text-[26px] font-bold md:text-[34px]">Free i Pro</h2>
@@ -233,7 +298,7 @@ export default async function ForProfessionalsPage({ searchParams }: { searchPar
               </div>
               <p className="mt-2 text-muted">Wszystko, czego potrzeba, żeby pokazać ofertę i przyjmować zapisy.</p>
               <ul className="mt-5 space-y-2.5 text-[15.5px]">
-                {["Profil pod własnym adresem", "Podstawowy kalendarz", "Rezerwacje terminów", "Opinie po odbytych wizytach", "Udział w wyszukiwaniu"].map((t) => (
+                {["Wszystko z tabeli powyżej — na zawsze", "Bez prowizji i opłat za klienta", "Bez karty i okresu próbnego"].map((t) => (
                   <li key={t} className="flex items-start gap-2.5">
                     <svg aria-hidden="true" viewBox="0 0 20 20" className="mt-[3px] h-[18px] w-[18px] flex-none text-accent"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                     {t}
